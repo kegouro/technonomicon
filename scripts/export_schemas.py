@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from pharos_technikon.aporia import CommandEvent, ErrorProfile, EvidenceCrystal
+from pharos_technikon.lattice import PraxisIR
 from pharos_technikon.models import (
     ApplicationPlan,
     IntentSpec,
@@ -30,6 +32,10 @@ models = {
     "recipe-context-bundle.schema.json": RecipeContextBundle,
     "verification-report.schema.json": VerificationReport,
     "repository-profile.schema.json": RepositoryProfile,
+    "command-event.schema.json": CommandEvent,
+    "error-profile.schema.json": ErrorProfile,
+    "evidence-crystal.schema.json": EvidenceCrystal,
+    "praxis-ir.schema.json": PraxisIR,
     "recipe-search-request.schema.json": RecipeSearchRequest,
     "recipe-inspect-request.schema.json": RecipeInspectRequest,
     "recipe-plan-request.schema.json": RecipePlanRequest,

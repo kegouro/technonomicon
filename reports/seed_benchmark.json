@@ -7,7 +7,7 @@
   "recall_at_1": 1.0,
   "recall_at_3": 1.0,
   "mrr": 1.0,
-  "latency_ms_mean": 1.1281568000413245,
+  "latency_ms_mean": 1.1008726000000024,
   "results": [
     {
       "id": "exact-001",
@@ -18,7 +18,7 @@
         "numpy.normalize_axis"
       ],
       "rank": 1,
-      "latency_ms": 1.27395500021521
+      "latency_ms": 0.921351000215509
     },
     {
       "id": "alias-001",
@@ -29,7 +29,7 @@
         "numpy.normalize_axis"
       ],
       "rank": 1,
-      "latency_ms": 0.40605100002721883
+      "latency_ms": 0.41912000051524956
     },
     {
       "id": "semantic-001",
@@ -44,7 +44,7 @@
         "pydantic.strict_model"
       ],
       "rank": 1,
-      "latency_ms": 1.6574479996052105
+      "latency_ms": 1.6313619998982176
     },
     {
       "id": "distractor-001",
@@ -59,7 +59,7 @@
         "numpy.validate_numeric_array"
       ],
       "rank": 1,
-      "latency_ms": 1.4484860002994537
+      "latency_ms": 1.5755589993204921
     },
     {
       "id": "infra-001",
@@ -71,7 +71,7 @@
         "pytest.numeric_parameter_matrix"
       ],
       "rank": 1,
-      "latency_ms": 0.8548440000595292
+      "latency_ms": 0.9569710000505438
     }
   ]
 }

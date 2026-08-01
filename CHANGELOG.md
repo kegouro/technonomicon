@@ -2,6 +2,16 @@
 
 All notable changes will be documented here.
 
+## [0.1.0a4] — 2026-08-01 — Aporia / Lattice Foundation
+
+### Added
+- **Aporia Procedural Memory Subsystem** (`pharos_technikon.aporia`): Event-sourced JSONL journal (`.technikon/aporia/events/`), rebuildable SQLite derivative index (`indexes/aporia.sqlite`), regex secret redaction, path normalization, error fingerprinting, content-addressed artifact store, causally structured repair graph (`CausalRepairGraph`), multi-plane memory trust governance (`TrustManager`), evidence crystal builder (`CrystalBuilder`), diagnostic adapters (`generic`, `python`, `pytest`, `ruff`, `mypy`), preflight engine (`PreflightEngine`), and captive subprocess runner (`CommandRunner`).
+- **Lattice Subsystem** (`pharos_technikon.lattice`): Hardware profile detector (`detect_hardware_profile`), declarative task schema (`PraxisIR`), budget tier scheduler (`AdaptiveScheduler` for B0..B6), procedural speculator (`ProceduralSpeculator`), task crystallizer (`TaskCrystallizer`), and Verified Capability Density (`VCD`) metrics.
+- `technikon aporia [capture|rebuild|stats|preflight|crystal|match|promote|quarantine|gc]` and `technikon lattice [inspect|decide|speculate]` CLI subcommands.
+- Dual-contract suite with `contracts/aporia_contracts_v1.json` and `aporia_contracts_v1.sha256`.
+- Apache 2.0 Licensing (`LICENSE`, `pyproject.toml`, `CITATION.cff`).
+- JSON schemas: `command-event.schema.json`, `error-profile.schema.json`, `evidence-crystal.schema.json`, `praxis-ir.schema.json`.
+
 ## [0.1.0a3] — 2026-08-01 — Repository Awareness
 
 ### Added
