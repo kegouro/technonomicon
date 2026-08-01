@@ -218,7 +218,7 @@ def main(argv: list[str] | None = None, prog: str = "technikon") -> int:
     if args.command == "doctor":
         info = {
             "status": "ok",
-            "project": "Pharos Technikon",
+            "project": "Technonomicon",
             "version": __version__,
             "invoked_as": parser.prog,
             "python": f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",

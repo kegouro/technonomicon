@@ -51,5 +51,5 @@ def test_release_metadata_is_synchronized() -> None:
 
     assert project["name"] == "pharos-technikon"
     assert project["version"] == technikon.__version__ == version
-    assert citation["title"] == "Pharos Technikon"
+    assert citation["title"] == "Technonomicon"
     assert citation["version"] == version

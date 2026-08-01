@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pharos-technikon"
 version = "0.1.0a5"
-description = "Executable procedural knowledge for bounded local intelligence"
+description = "Executable knowledge for machines that cannot afford to forget."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
@@ -45,6 +45,7 @@ dev = [
 ]
 
 [project.scripts]
+technonomicon = "pharos_technikon.cli:main"
 technikon = "pharos_technikon.cli:main"
 ppm = "pharos_technikon.cli:legacy_main"
 

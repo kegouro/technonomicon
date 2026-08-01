@@ -44,8 +44,8 @@ def main() -> int:
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     required_text = (
-        "Pharos Technikon",
-        "Executable knowledge for bounded intelligence.",
+        "Technonomicon",
+        "Executable knowledge for machines that cannot afford to forget.",
         "The model may change. The procedure remains.",
         "assets/brand/technikon-banner.svg",
     )
@@ -53,7 +53,7 @@ def main() -> int:
         if text not in readme:
             raise SystemExit(f"README is missing canonical brand text: {text}")
 
-    print("Technikon brand assets and canonical README identity are valid.")
+    print("Technonomicon brand assets and canonical README identity are valid.")
     return 0
 
 

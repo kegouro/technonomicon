@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/brand/technikon-banner.svg" alt="Pharos Technikon — Executable knowledge for bounded intelligence" width="100%">
+  <img src="assets/brand/technikon-banner.svg" alt="Technonomicon — Executable knowledge for machines that cannot afford to forget." width="100%">
 </p>
 
-# Pharos Technikon
+# Technonomicon
 
-### Executable knowledge for bounded intelligence.
+### Executable knowledge for machines that cannot afford to forget.
 
 [![Version](https://img.shields.io/badge/version-0.1.0a5-F5A72C)](#status)
 [![Stage](https://img.shields.io/badge/stage-pre--alpha-626A72)](#status)

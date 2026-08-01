@@ -6,18 +6,30 @@ from pathlib import Path
 from pharos_technikon.cli import legacy_main, main
 
 
-def test_technikon_doctor_reports_canonical_identity(capsys, monkeypatch, tmp_path: Path) -> None:
+def test_technonomicon_doctor(capsys, monkeypatch, tmp_path: Path) -> None:
     monkeypatch.chdir(tmp_path)
-    status = main(["doctor"])
+    status = main(["doctor"], prog="technonomicon")
     captured = capsys.readouterr()
     payload = json.loads(captured.out)
 
     assert status == 0
-    assert payload["project"] == "Pharos Technikon"
+    assert payload["project"] == "Technonomicon"
     assert payload["version"] == "0.1.0a5"
-    assert payload["invoked_as"] == "technikon"
+    assert payload["invoked_as"] == "technonomicon"
     assert payload["model_required"] is False
     assert payload["default_registry"].endswith(".technikon/registry.sqlite")
+
+
+def test_technikon_doctor_reports_canonical_identity(capsys, monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.chdir(tmp_path)
+    status = main(["doctor"], prog="technikon")
+    captured = capsys.readouterr()
+    payload = json.loads(captured.out)
+
+    assert status == 0
+    assert payload["project"] == "Technonomicon"
+    assert payload["version"] == "0.1.0a5"
+    assert payload["invoked_as"] == "technikon"
 
 
 def test_legacy_cli_remains_a_compatibility_surface(capsys, monkeypatch, tmp_path: Path) -> None:
@@ -27,7 +39,8 @@ def test_legacy_cli_remains_a_compatibility_surface(capsys, monkeypatch, tmp_pat
     payload = json.loads(captured.out)
 
     assert status == 0
-    assert payload["project"] == "Pharos Technikon"
+    assert payload["project"] == "Technonomicon"
+    assert payload["version"] == "0.1.0a5"
     assert payload["invoked_as"] == "ppm"
 
 

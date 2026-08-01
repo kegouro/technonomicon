@@ -1,8 +1,7 @@
-"""Public package for Pharos Technikon.
+"""Public package for Technonomicon.
 
-Technikon externalizes executable procedural knowledge so constrained local
-agents can select known capabilities while deterministic components enforce
-compatibility, application boundaries, and verification.
+Technonomicon externalizes executable procedural knowledge for machines that
+cannot afford to forget.
 """
 
 from .models import (
