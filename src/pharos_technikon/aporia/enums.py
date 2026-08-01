@@ -1,0 +1,67 @@
+from __future__ import annotations
+
+from enum import Enum
+
+
+class MemoryTrustPlane(str, Enum):  # noqa: UP042
+    OBSERVATION = "OBSERVATION"
+    CANDIDATE = "CANDIDATE"
+    TRUSTED = "TRUSTED"
+    QUARANTINED = "QUARANTINED"
+    ARCHIVED = "ARCHIVED"
+
+
+class ErrorSeverity(str, Enum):  # noqa: UP042
+    LOW = "LOW"
+    MEDIUM = "MEDIUM"
+    HIGH = "HIGH"
+    CRITICAL = "CRITICAL"
+
+
+class ErrorClassification(str, Enum):  # noqa: UP042
+    SYNTAX = "SYNTAX"
+    TYPE_CHECK = "TYPE_CHECK"
+    LINT = "LINT"
+    DEPENDENCY = "DEPENDENCY"
+    RUNTIME = "RUNTIME"
+    VERIFICATION = "VERIFICATION"
+    TIMEOUT = "TIMEOUT"
+    UNKNOWN = "UNKNOWN"
+
+
+class InterventionKind(str, Enum):  # noqa: UP042
+    PARAM_CHANGE = "PARAM_CHANGE"
+    IMPORT_ADD = "IMPORT_ADD"
+    ENV_FIX = "ENV_FIX"
+    DEPENDENCY_INSTALL = "DEPENDENCY_INSTALL"
+    RECIPE_SWITCH = "RECIPE_SWITCH"
+    CODE_EDIT = "CODE_EDIT"
+    ABSTAIN = "ABSTAIN"
+
+
+class OutcomeStatus(str, Enum):  # noqa: UP042
+    SUCCESS = "SUCCESS"
+    PARTIAL_SUCCESS = "PARTIAL_SUCCESS"
+    FAILURE = "FAILURE"
+    CONTRADICTED = "CONTRADICTED"
+    STALE = "STALE"
+
+
+class NodeType(str, Enum):  # noqa: UP042
+    COMMAND = "COMMAND"
+    ERROR = "ERROR"
+    HYPOTHESIS = "HYPOTHESIS"
+    INTERVENTION = "INTERVENTION"
+    OUTCOME = "OUTCOME"
+    RESOLUTION = "RESOLUTION"
+    VERIFICATION = "VERIFICATION"
+
+
+class RelationType(str, Enum):  # noqa: UP042
+    PRODUCED = "PRODUCED"
+    POSSIBLY_CAUSED_BY = "POSSIBLY_CAUSED_BY"
+    TESTED_BY = "TESTED_BY"
+    RESOLVED_BY = "RESOLVED_BY"
+    EXPOSED_NEXT = "EXPOSED_NEXT"
+    CONTRADICTED_BY = "CONTRADICTED_BY"
+    INVALIDATED_BY_VERSION = "INVALIDATED_BY_VERSION"

@@ -1,0 +1,59 @@
+{
+  "contract_version": "1.0.0",
+  "project": "Pharos Technikon — Aporia & Lattice",
+  "derived_from": [
+    "AGENTS.md",
+    "docs/ARCHITECTURE.md"
+  ],
+  "change_policy": {
+    "rule": "Any semantic change requires owner review, an ADR, migration notes, and tests.",
+    "owner": "José Labarca Baeza"
+  },
+  "contracts": [
+    {
+      "id": "APO-C001",
+      "name": "append_only_event_journal",
+      "statement": "Failure observations and execution events are immutable and append-only.",
+      "enforcement": [
+        "JSONL journal",
+        "no update/delete API"
+      ]
+    },
+    {
+      "id": "APO-C002",
+      "name": "mandatory_secret_redaction",
+      "statement": "Secret tokens, credentials, and emails must be redacted before persistence.",
+      "enforcement": [
+        "redaction pipeline",
+        "typed placeholders"
+      ]
+    },
+    {
+      "id": "APO-C003",
+      "name": "explicit_trust_governance",
+      "statement": "Observations and candidate memories cannot self-promote to trusted without explicit human approval and verified evidence.",
+      "enforcement": [
+        "trust planes",
+        "promotion gate"
+      ]
+    },
+    {
+      "id": "APO-C004",
+      "name": "bounded_procedural_speculation",
+      "statement": "Speculation must occur in procedural space over finite deterministic candidate plans without file mutations during search.",
+      "enforcement": [
+        "dry-run speculation",
+        "candidate limit"
+      ]
+    },
+    {
+      "id": "APO-C005",
+      "name": "evidence_crystal_compactness",
+      "statement": "Evidence crystals distill task outcomes into compact, verifiable capsules without conversation logs or unverified claims.",
+      "enforcement": [
+        "crystal model",
+        "byte budget"
+      ]
+    }
+  ]
+}
