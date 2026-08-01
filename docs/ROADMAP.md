@@ -38,6 +38,20 @@ Delivered:
 - hard compatibility profile integration in `RecipeResolver`;
 - CLI command `technikon repo inspect` and legacy `ppm repo inspect`.
 
+## M1.5 — Aporia / Lattice Foundation (`0.1.0a4` — Delivered)
+
+- event-sourced JSONL journal (`.technikon/aporia/events/`);
+- rebuildable SQLite derivative index (`indexes/aporia.sqlite`);
+- fail-closed regex secret redaction & path normalization;
+- deterministic SHA-256 error fingerprinting (`compute_error_fingerprint`);
+- multi-plane trust governance (`TrustManager` with `OBSERVATION`, `CANDIDATE`, `TRUSTED`, `QUARANTINED`, `ARCHIVED`);
+- distilled evidence crystal builder (`CrystalBuilder`);
+- diagnostic adapters (`pytest`, `ruff`, `mypy`, `python`, `generic`);
+- hardware profile auto-detection (`detect_hardware_profile`);
+- budget tier scheduler (`AdaptiveScheduler` for B0..B6);
+- procedural speculator (`ProceduralSpeculator`);
+- Verified Capability Density metric (`VCD`).
+
 ## M2 — Verification depth
 
 - isolated focused-test runner;
