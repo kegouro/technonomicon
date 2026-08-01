@@ -39,6 +39,14 @@
       "title": "Target",
       "type": "object"
     },
+    "target_files": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Target Files",
+      "type": "array"
+    },
     "constraints": {
       "additionalProperties": true,
       "title": "Constraints",

@@ -25,6 +25,9 @@ def wilson_score_interval(successes: int, total: int, z: float = 1.96) -> float:
     return max(0.0, float(lower))
 
 
+compute_wilson_lower_bound = wilson_score_interval
+
+
 def compute_utility_score(
     evidence_level: MemoryTrustPlane,
     success_count: int,

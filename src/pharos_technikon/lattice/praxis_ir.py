@@ -16,6 +16,7 @@ class PraxisIR(FrozenModel):
     intent: str
     workspace: str = "."
     target: dict[str, Any] = Field(default_factory=dict)
+    target_files: tuple[str, ...] = ()
     constraints: dict[str, Any] = Field(default_factory=dict)
     required_evidence: tuple[str, ...] = ()
     parameter_alternatives: dict[str, tuple[Any, ...]] = Field(default_factory=dict)

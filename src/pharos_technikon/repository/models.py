@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import Field
 
 from ..models import FrozenModel
+from .languages import LanguageInventory
 
 
 class SymbolLocation(FrozenModel):
@@ -56,6 +57,7 @@ class RepositoryProfile(FrozenModel):
     top_level_symbols: tuple[SymbolLocation, ...] = ()
     generated_file_patterns: tuple[str, ...] = ()
     import_conventions: ImportConventions = Field(default_factory=ImportConventions)
+    language_inventory: LanguageInventory = Field(default_factory=LanguageInventory)
 
     warnings: tuple[str, ...] = ()
     unsupported_configuration: tuple[str, ...] = ()

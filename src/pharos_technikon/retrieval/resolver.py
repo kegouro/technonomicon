@@ -6,6 +6,7 @@ from packaging.version import Version
 from ..enums import RecipeStatus, ResolutionStatus
 from ..models import RecipeManifest, SearchHit, SearchResponse
 from ..registry.sqlite_registry import SQLiteRegistry
+from ..repository.languages import LanguageCertainty, TaskLanguageResolution
 from ..repository.models import RepositoryProfile
 
 _BLOCKED_STATES = {RecipeStatus.QUARANTINED, RecipeStatus.REJECTED}
@@ -58,11 +59,28 @@ class RecipeResolver:
         query: str,
         *,
         language: str = "python",
+        language_resolution: TaskLanguageResolution | None = None,
         repository_id: str | None = None,
         profile: RepositoryProfile | None = None,
         limit: int = 5,
     ) -> SearchResponse:
         effective_repo_id = repository_id or (profile.repository_id if profile else None)
+
+        target_langs: tuple[str, ...] = ()
+        hard_filter = False
+        if language_resolution:
+            if language_resolution.certainty in (
+                LanguageCertainty.EXPLICIT,
+                LanguageCertainty.EXACT,
+                LanguageCertainty.STRONG,
+            ):
+                target_langs = tuple(
+                    lang_item.lower() for lang_item in language_resolution.selected_languages
+                )
+                hard_filter = True
+        elif language:
+            target_langs = (language.lower(),)
+            hard_filter = True
 
         exact = self.registry.exact_hit(query)
         candidates = (
@@ -76,6 +94,15 @@ class RecipeResolver:
             if hit is None:
                 continue
             manifest = self.registry.get_manifest(hit.recipe_id, hit.version)
+
+            if hard_filter and target_langs:
+                recipe_langs = tuple(
+                    lang_item.lower() for lang_item in manifest.compatibility.languages
+                )
+                if not any(lang in recipe_langs for lang in target_langs):
+                    incompatible_count += 1
+                    continue
+
             compatible = self._compatible(
                 manifest,
                 language=language,

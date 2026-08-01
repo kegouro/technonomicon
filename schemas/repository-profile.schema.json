@@ -87,6 +87,146 @@
       "title": "ImportConventions",
       "type": "object"
     },
+    "LanguageEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "relative_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relative Path"
+        },
+        "weight": {
+          "title": "Weight",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source",
+        "value",
+        "weight"
+      ],
+      "title": "LanguageEvidence",
+      "type": "object"
+    },
+    "LanguageInventory": {
+      "additionalProperties": false,
+      "properties": {
+        "entries": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/LanguageInventoryEntry"
+          },
+          "title": "Entries",
+          "type": "array"
+        },
+        "dominant_language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dominant Language"
+        },
+        "inventory_sha256": {
+          "default": "",
+          "title": "Inventory Sha256",
+          "type": "string"
+        }
+      },
+      "title": "LanguageInventory",
+      "type": "object"
+    },
+    "LanguageInventoryEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "title": "Language",
+          "type": "string"
+        },
+        "dialects": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Dialects",
+          "type": "array"
+        },
+        "runtimes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Runtimes",
+          "type": "array"
+        },
+        "ecosystems": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Ecosystems",
+          "type": "array"
+        },
+        "toolchains": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Toolchains",
+          "type": "array"
+        },
+        "file_count": {
+          "title": "File Count",
+          "type": "integer"
+        },
+        "source_bytes": {
+          "title": "Source Bytes",
+          "type": "integer"
+        },
+        "representative_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Representative Paths",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/LanguageEvidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "language",
+        "file_count",
+        "source_bytes",
+        "representative_paths",
+        "evidence"
+      ],
+      "title": "LanguageInventoryEntry",
+      "type": "object"
+    },
     "SymbolLocation": {
       "additionalProperties": false,
       "properties": {
@@ -289,6 +429,9 @@
     },
     "import_conventions": {
       "$ref": "#/$defs/ImportConventions"
+    },
+    "language_inventory": {
+      "$ref": "#/$defs/LanguageInventory"
     },
     "warnings": {
       "default": [],

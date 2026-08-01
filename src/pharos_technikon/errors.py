@@ -36,3 +36,9 @@ class SymbolConflictError(ProceduralMemoryError):
 
 class VerificationError(ProceduralMemoryError):
     pass
+
+
+class LanguageApplicationUnsupportedError(ProceduralMemoryError):
+    """Raised when structural application is requested for non-Python target files."""
+
+    pass

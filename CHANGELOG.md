@@ -2,6 +2,17 @@
 
 All notable changes will be documented here.
 
+## [0.1.0a5] — 2026-08-01 — Semantic Routing / Closed Loop
+
+### Added
+- **Language Intelligence Subsystem** (`pharos_technikon.repository.languages`): `LanguageDetector`, `LanguageInventory`, `LanguageInventoryEntry`, `TaskLanguageResolution`, `LanguageEvidence`, `LanguageCertainty`. Deterministic resolution precedence: Explicit -> Extension -> Shebang -> Subproject Config -> Manifests -> Dominant -> UNKNOWN.
+- **Index Partitioning & Pre-Filtering**: Derived relational partition tables (`recipe_languages`, `memory_languages`, etc.) enforcing mandatory search order (`partition -> context -> trust -> FTS -> ranking`).
+- **Failure Ontology & Diagnostic Adapters**: `SurfaceFailureCode`, `HypothesisStatus`, `RootCauseHypothesis`, and enhanced `PackagingAdapter` (`python -m build`, `pip`, `wheel`, `sdist`, `pyproject.toml`).
+- **Attempt State Machine & Closed-Loop Engine** (`pharos_technikon.lattice.engine`): `AttemptEngine`, `AttemptEvent`, `AttemptSnapshot`, `AttemptState`, append-only JSONL log, explicit state transition table, deterministic replay, and explicit `LANGUAGE_APPLICATION_UNSUPPORTED` failure on non-Python structural edits.
+- **Real Budget Tiers B0, B1, B3, B4**: Extended `AdaptiveScheduler` with real budget tier decisions and context token estimates.
+- **Contextual Memory Lifecycle, Retention & Redaction**: `ContextualMemorySpec`, `MemoryLifecycleState`, Wilson lower bound utility score, net value per byte calculation, 8 MiB hot-index budget GC planner, and `RedactionVerdict` policy (`SAFE_TO_PERSIST`, `METADATA_ONLY`, `REJECTED`).
+- **CLI Subcommands**: `technikon language [inspect|resolve]`, `technikon attempt [start|step|show|replay|trace]`, `technikon aporia [ingest|explain|graph|resolutions|gc]`.
+
 ## [0.1.0a4] — 2026-08-01 — Aporia / Lattice Foundation
 
 ### Added

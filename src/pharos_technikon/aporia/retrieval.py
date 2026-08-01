@@ -46,3 +46,7 @@ class AporiaRetrieval:
 
         ranked.sort(key=lambda item: item[1], reverse=True)
         return ranked[:limit]
+
+    def search_by_intent(self, intent: str, limit: int = 5) -> list[ErrorProfile]:
+        """Search error profiles by intent query using partitioned index."""
+        return self.index.search_errors_partitioned(query=intent, limit=limit)

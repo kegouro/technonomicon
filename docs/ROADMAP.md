@@ -52,6 +52,17 @@ Delivered:
 - procedural speculator (`ProceduralSpeculator`);
 - Verified Capability Density metric (`VCD`).
 
+## M1.6 — Semantic Routing / Closed Loop (`0.1.0a5` — Delivered)
+
+- Language Intelligence (`LanguageDetector`, `LanguageInventory`, `TaskLanguageResolution`);
+- Deterministic resolution precedence (Explicit -> Extension -> Shebang -> Subproject -> Manifest -> Dominant -> UNKNOWN);
+- Relational partition tables (`recipe_languages`, `memory_languages`, etc.) with search order `partition -> context -> trust -> FTS -> ranking`;
+- Surface failure ontology & `PackagingAdapter` parsing (`python -m build`, `pip`, `wheel`, `sdist`, `pyproject.toml`);
+- Append-only `AttemptEngine` state machine, state transition table, deterministic replay, and explicit `LANGUAGE_APPLICATION_UNSUPPORTED` fail;
+- Dynamic B0, B1, B3, B4 budget tier execution in `AdaptiveScheduler`;
+- Contextual memory lifecycle, Wilson lower bound utility calculation, 8 MiB hot-index GC planner, and `RedactionVerdict` policy;
+- CLI commands: `technikon language [inspect|resolve]`, `technikon attempt [start|step|show|replay|trace]`, `technikon aporia [ingest|explain|graph|resolutions|gc]`.
+
 ## M2 — Verification depth
 
 - isolated focused-test runner;

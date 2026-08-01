@@ -8,6 +8,7 @@ from .configuration import detect_configuration
 from .conventions import detect_import_conventions
 from .dependencies import extract_dependencies
 from .generated import DEFAULT_GENERATED_PATTERNS
+from .languages import LanguageDetector
 from .models import RepositoryProfile
 from .symbols import SymbolIndex
 
@@ -62,6 +63,8 @@ class RepositoryProfiler:
             dict.fromkeys((*config_res.warnings, *symbol_warnings))
         )
 
+        lang_inventory = LanguageDetector(self.root).build_inventory()
+
         profile_obj = RepositoryProfile(
             repository_id=self.root.name,
             root=self.root.as_posix(),
@@ -82,6 +85,7 @@ class RepositoryProfiler:
             top_level_symbols=symbol_index.symbols,
             generated_file_patterns=gen_patterns,
             import_conventions=conventions,
+            language_inventory=lang_inventory,
             warnings=all_warnings,
             unsupported_configuration=tuple(sorted(config_res.unsupported_configuration)),
         )

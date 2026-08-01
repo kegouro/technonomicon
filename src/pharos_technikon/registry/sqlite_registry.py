@@ -61,6 +61,21 @@ CREATE TABLE IF NOT EXISTS relationships (
     constraint_text TEXT,
     FOREIGN KEY(recipe_id, version) REFERENCES recipes(recipe_id, version) ON DELETE CASCADE
 );
+CREATE TABLE IF NOT EXISTS recipe_languages (
+    recipe_id TEXT NOT NULL, version TEXT NOT NULL, language TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS recipe_dialects (
+    recipe_id TEXT NOT NULL, version TEXT NOT NULL, dialect TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS recipe_runtimes (
+    recipe_id TEXT NOT NULL, version TEXT NOT NULL, runtime TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS recipe_ecosystems (
+    recipe_id TEXT NOT NULL, version TEXT NOT NULL, ecosystem TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS recipe_toolchains (
+    recipe_id TEXT NOT NULL, version TEXT NOT NULL, toolchain TEXT NOT NULL
+);
 CREATE VIRTUAL TABLE IF NOT EXISTS recipe_search_fts USING fts5(
     recipe_id UNINDEXED,
     version UNINDEXED,
@@ -97,6 +112,11 @@ class SQLiteRegistry:
             connection.executescript(_SCHEMA)
             connection.execute("DELETE FROM aliases")
             connection.execute("DELETE FROM relationships")
+            connection.execute("DELETE FROM recipe_languages")
+            connection.execute("DELETE FROM recipe_dialects")
+            connection.execute("DELETE FROM recipe_runtimes")
+            connection.execute("DELETE FROM recipe_ecosystems")
+            connection.execute("DELETE FROM recipe_toolchains")
             connection.execute("DELETE FROM recipe_search_fts")
             connection.execute("DELETE FROM recipes")
             for item in compiled:
@@ -133,6 +153,10 @@ class SQLiteRegistry:
                         manifest.model_dump_json(),
                         card.model_dump_json(),
                     ),
+                )
+                connection.execute(
+                    "INSERT INTO recipe_languages(recipe_id, version, language) VALUES (?, ?, ?)",
+                    (manifest.id, manifest.version, manifest.language),
                 )
                 for alias in manifest.aliases:
                     connection.execute(

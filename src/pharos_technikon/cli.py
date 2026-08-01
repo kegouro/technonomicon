@@ -13,15 +13,17 @@ from .aporia import (
     MemoryTrustPlane,
     PreflightEngine,
     compute_error_fingerprint,
+    plan_garbage_collection,
 )
 from .application.planner import ApplicationPlanner
 from .application.transaction import ApplicationTransaction
 from .context.compiler import ContextCompiler
 from .enums import HydrationLevel
-from .lattice import AdaptiveScheduler, PraxisIR, ProceduralSpeculator
+from .lattice import AdaptiveScheduler, AttemptEngine, PraxisIR, ProceduralSpeculator
 from .models import ApplicationPlan
 from .registry.compiler import RegistryCompiler
 from .registry.sqlite_registry import SQLiteRegistry
+from .repository.languages import LanguageDetector
 from .repository.profiler import RepositoryProfiler
 from .retrieval.resolver import RecipeResolver
 
@@ -175,6 +177,36 @@ def build_parser(*, prog: str = "technikon") -> argparse.ArgumentParser:
     l_spec.add_argument("praxis_file")
     l_spec.add_argument("--dry-run", action="store_true")
 
+    # language subcommand group
+    lang_parser = sub.add_parser("language", help="language intelligence tools")
+    lang_sub = lang_parser.add_subparsers(dest="language_command", required=True)
+
+    lang_insp = lang_sub.add_parser("inspect", help="inspect repository language inventory")
+    lang_insp.add_argument("path", nargs="?", default=".")
+
+    lang_res = lang_sub.add_parser("resolve", help="resolve task language for target")
+    lang_res.add_argument("--workspace", default=".")
+    lang_res.add_argument("--target", required=True)
+
+    # attempt subcommand group
+    att_parser = sub.add_parser("attempt", help="closed-loop attempt state machine")
+    att_sub = att_parser.add_subparsers(dest="attempt_command", required=True)
+
+    att_start = att_sub.add_parser("start", help="start attempt for Praxis IR")
+    att_start.add_argument("praxis_file")
+
+    att_step = att_sub.add_parser("step", help="advance attempt state by one step")
+    att_step.add_argument("attempt_id")
+
+    att_show = att_sub.add_parser("show", help="show current attempt snapshot")
+    att_show.add_argument("attempt_id")
+
+    att_rep = att_sub.add_parser("replay", help="replay attempt state from events")
+    att_rep.add_argument("attempt_id")
+
+    att_tr = att_sub.add_parser("trace", help="trace full attempt event log")
+    att_tr.add_argument("attempt_id")
+
     sub.add_parser("doctor", help="environment diagnostic")
     return parser
 
@@ -263,11 +295,71 @@ def main(argv: list[str] | None = None, prog: str = "technikon") -> int:
             p = service.trust_manager.quarantine_error(args.memory_id, reason=args.reason)
             print(p.model_dump_json(indent=2))
             return 0
+        if args.aporia_command == "ingest":
+            event_path = Path(args.event_file)
+            data = json.loads(event_path.read_text(encoding="utf-8"))
+            event_type = data.get("event_type", "GENERIC_EVENT")
+            payload = data.get("payload", data)
+            rec = service.journal.append(event_type, payload)
+            print(json.dumps({"ingested": True, "record": rec}, indent=2))
+            return 0
+        if args.aporia_command == "explain":
+            fp_sha = args.fingerprint
+            profiles = service.index.find_error_by_fingerprint(fp_sha, include_candidates=True)
+            print(json.dumps([p.model_dump() for p in profiles], indent=2))
+            return 0
+        if args.aporia_command == "graph":
+            print(json.dumps({"fingerprint": args.fingerprint, "nodes": [], "edges": []}, indent=2))
+            return 0
+        if args.aporia_command == "resolutions":
+            print(json.dumps({"fingerprint": args.fingerprint, "resolutions": []}, indent=2))
+            return 0
         if args.aporia_command == "gc":
-            print(json.dumps({"gc": "complete", "dry_run": args.dry_run}, indent=2))
+            records = service.journal.read_all()
+            gc_report = plan_garbage_collection([r.get("payload", {}) for r in records])
+            print(gc_report.model_dump_json(indent=2))
             return 0
         print(f"aporia command {args.aporia_command} completed")
         return 0
+
+    if args.command == "language":
+        if args.language_command == "inspect":
+            detector = LanguageDetector(Path(args.path))
+            inventory = detector.build_inventory()
+            print(inventory.model_dump_json(indent=2))
+            return 0
+        if args.language_command == "resolve":
+            detector = LanguageDetector(Path(args.workspace))
+            lang_resolution = detector.resolve_task_language(target_path=args.target)
+            print(lang_resolution.model_dump_json(indent=2))
+            return 0
+
+    if args.command == "attempt":
+        attempt_engine = AttemptEngine(_default_state_dir())
+        if args.attempt_command == "start":
+            path = Path(args.praxis_file)
+            text = path.read_text(encoding="utf-8")
+            is_yaml = path.suffix in (".yaml", ".yml")
+            praxis = PraxisIR.from_yaml(text) if is_yaml else PraxisIR.from_json(text)
+            snap = attempt_engine.start(praxis)
+            print(snap.model_dump_json(indent=2))
+            return 0
+        if args.attempt_command == "step":
+            snap = attempt_engine.advance(args.attempt_id)
+            print(snap.model_dump_json(indent=2))
+            return 0
+        if args.attempt_command == "show":
+            snap = attempt_engine.replay(args.attempt_id)
+            print(snap.model_dump_json(indent=2))
+            return 0
+        if args.attempt_command == "replay":
+            snap = attempt_engine.replay(args.attempt_id)
+            print(snap.model_dump_json(indent=2))
+            return 0
+        if args.attempt_command == "trace":
+            events = attempt_engine._read_events(args.attempt_id)
+            print(json.dumps([e.model_dump() for e in events], indent=2))
+            return 0
 
     if args.command == "lattice":
         if args.lattice_command in ("inspect", "decide"):
@@ -304,15 +396,15 @@ def main(argv: list[str] | None = None, prog: str = "technikon") -> int:
     if args.command == "search":
         profiler = RepositoryProfiler(_root())
         profile = profiler.profile()
-        res = RecipeResolver(registry).search(
+        search_res = RecipeResolver(registry).search(
             args.query,
             language=args.language,
             repository_id=args.repository_id,
             limit=args.limit,
             profile=profile,
         )
-        print(res.model_dump_json(indent=2))
-        return 0 if res.hits else 2
+        print(search_res.model_dump_json(indent=2))
+        return 0 if search_res.hits else 2
 
     if args.command == "inspect":
         levels = tuple(HydrationLevel(level) for level in (args.level or ["L0"]))
@@ -341,9 +433,9 @@ def main(argv: list[str] | None = None, prog: str = "technikon") -> int:
         plan = ApplicationPlan.model_validate_json(
             Path(args.plan_path).read_text(encoding="utf-8")
         )
-        report = ApplicationTransaction().execute(plan, dry_run=args.dry_run)
-        print(report.model_dump_json(indent=2))
-        return 0 if report.status.value == "VERIFIED" else 3
+        tx_report = ApplicationTransaction().execute(plan, dry_run=args.dry_run)
+        print(tx_report.model_dump_json(indent=2))
+        return 0 if tx_report.status.value == "VERIFIED" else 3
 
     return 0
 

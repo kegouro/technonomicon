@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import sqlite3
 from pathlib import Path
+from typing import Any
 
 from .enums import MemoryTrustPlane
 from .models import (
@@ -67,6 +68,19 @@ class AporiaIndex:
                     task_id TEXT NOT NULL,
                     crystal_sha256 TEXT NOT NULL,
                     data_json TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS memory_languages (
+                    error_id TEXT NOT NULL, language TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS memory_runtimes (
+                    error_id TEXT NOT NULL, runtime TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS memory_ecosystems (
+                    error_id TEXT NOT NULL, ecosystem TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS memory_toolchains (
+                    error_id TEXT NOT NULL, toolchain TEXT NOT NULL
                 );
 
                 CREATE VIRTUAL TABLE IF NOT EXISTS error_fts USING fts5(
@@ -212,6 +226,43 @@ class AporiaIndex:
             ).fetchall()
             return [ErrorProfile.model_validate_json(row["data_json"]) for row in rows]
 
+    def search_errors_partitioned(
+        self,
+        language: str | None = None,
+        trust_levels: tuple[str, ...] = ("TRUSTED", "CANDIDATE", "OBSERVATION"),
+        query: str | None = None,
+        limit: int = 5,
+    ) -> list[ErrorProfile]:
+        """Search order: partition -> context -> trust -> FTS."""
+        with self.connect() as conn:
+            trust_in = ",".join(f"'{tl}'" for tl in trust_levels)
+            where_clauses = [f"ep.evidence_level IN ({trust_in})"]
+            params: list[Any] = []
+
+            if language:
+                where_clauses.append(
+                    "(ml.language = ? OR ep.tool_family = ? OR ep.tool_family = 'generic')"
+                )
+                params.extend([language, language.lower()])
+
+            sql = """
+                SELECT DISTINCT ep.data_json FROM error_profiles ep
+                LEFT JOIN memory_languages ml ON ep.error_id = ml.error_id
+            """
+
+            if query:
+                escaped = query.replace('"', '""')
+                clean_query = f'"{escaped}"'
+                sql += " JOIN error_fts fts ON ep.error_id = fts.error_id "
+                where_clauses.append("fts MATCH ?")
+                params.append(clean_query)
+
+            sql += " WHERE " + " AND ".join(where_clauses) + " LIMIT ?"
+            params.append(limit)
+
+            rows = conn.execute(sql, params).fetchall()
+            return [ErrorProfile.model_validate_json(row["data_json"]) for row in rows]
+
     def clear(self) -> None:
         with self.connect() as conn:
             conn.executescript(
@@ -221,6 +272,10 @@ class AporiaIndex:
                 DELETE FROM resolution_profiles;
                 DELETE FROM negative_knowledge;
                 DELETE FROM evidence_crystals;
+                DELETE FROM memory_languages;
+                DELETE FROM memory_runtimes;
+                DELETE FROM memory_ecosystems;
+                DELETE FROM memory_toolchains;
                 DELETE FROM error_fts;
                 """
             )
