@@ -4,4 +4,4 @@
 Use :mod:`pharos_technikon` for new code.
 """
 
-from pharos_technikon.rendering.parameters import *  # noqa: F401,F403
+from pharos_technikon.rendering.parameters import *  # noqa

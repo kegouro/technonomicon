@@ -4,5 +4,5 @@
 Use :mod:`pharos_technikon` for new code.
 """
 
-from pharos_technikon import *  # noqa: F401,F403
+from pharos_technikon import *  # noqa
 from pharos_technikon import __version__ as __version__

@@ -29,12 +29,14 @@ def wrapper_content(relative: Path) -> str:
     body = (
         HEADER
         + f'"""{doc}\n\nUse :mod:`pharos_technikon` for new code.\n"""\n\n'
-        + f"from {target} import *  # noqa: F401,F403\n"
+        + f"from {target} import *  # noqa\n"
     )
     if relative == Path("__init__.py"):
         body += "from pharos_technikon import __version__ as __version__\n"
     if relative == Path("cli.py"):
-        body += '\n\nif __name__ == "__main__":\n    raise SystemExit(legacy_main())\n'
+        body += '\n\nif __name__ == "__main__":\n'
+        body += '    from pharos_technikon.cli import legacy_main\n'
+        body += '    raise SystemExit(legacy_main())\n'
     return body
 
 

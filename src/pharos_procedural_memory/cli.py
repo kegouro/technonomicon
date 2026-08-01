@@ -4,8 +4,9 @@
 Use :mod:`pharos_technikon` for new code.
 """
 
-from pharos_technikon.cli import *  # noqa: F401,F403
+from pharos_technikon.cli import *  # noqa
 
 
 if __name__ == "__main__":
+    from pharos_technikon.cli import legacy_main
     raise SystemExit(legacy_main())
