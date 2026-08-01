@@ -152,25 +152,80 @@ def test_attempt_engine_closed_loop(tmp_path: Path) -> None:
 
 def test_unsupported_language_application_fail(tmp_path: Path) -> None:
     state_dir = tmp_path / ".technikon"
-    workspace = tmp_path / "ws_rust"
+    workspace = tmp_path / "ws_multi"
     workspace.mkdir()
     (workspace / "main.rs").write_text("fn main() {}", encoding="utf-8")
+    (workspace / "app.ts").write_text("console.log()", encoding="utf-8")
+    (workspace / "module.py").write_text("x = 1", encoding="utf-8")
+    (workspace / "module.pyi").write_text("x: int", encoding="utf-8")
 
-    praxis = PraxisIR(
-        task_id="task-rust",
-        intent="edit_rs",
-        workspace=str(workspace),
-        target_files=["main.rs"],
-        budget=BudgetTier.B1,
+    # 1. Single Rust target -> rejected
+    praxis_rust = PraxisIR(
+        task_id="t-rust", intent="test", workspace=str(workspace), target_files=["main.rs"]
     )
+    e1 = AttemptEngine(state_dir / "1")
+    e1.start(praxis_rust)
+    e1.advance("att-t-rust")
+    e1.advance("att-t-rust")
+    s1 = e1.advance("att-t-rust")
+    assert s1.current_state == AttemptState.FAILED
+    assert "main.rs" in s1.evidence_ids
 
-    engine = AttemptEngine(state_dir)
-    engine.start(praxis)
-    engine.advance("att-task-rust")  # NEW -> PROFILED
-    engine.advance("att-task-rust")  # PROFILED -> LANGUAGE_RESOLVED
-    snap = engine.advance("att-task-rust")  # LANGUAGE_RESOLVED -> FAILED (UNSUPPORTED)
+    # 2. Single TypeScript target -> rejected
+    praxis_ts = PraxisIR(
+        task_id="t-ts", intent="test", workspace=str(workspace), target_files=["app.ts"]
+    )
+    e2 = AttemptEngine(state_dir / "2")
+    e2.start(praxis_ts)
+    e2.advance("att-t-ts")
+    e2.advance("att-t-ts")
+    s2 = e2.advance("att-t-ts")
+    assert s2.current_state == AttemptState.FAILED
+    assert "app.ts" in s2.evidence_ids
 
-    assert snap.current_state == AttemptState.FAILED
+    # 3. Python + TypeScript targets -> rejected (mixed unsupported)
+    praxis_mix = PraxisIR(
+        task_id="t-mix",
+        intent="test",
+        workspace=str(workspace),
+        target_files=["module.py", "app.ts"],
+    )
+    e3 = AttemptEngine(state_dir / "3")
+    e3.start(praxis_mix)
+    e3.advance("att-t-mix")
+    e3.advance("att-t-mix")
+    s3 = e3.advance("att-t-mix")
+    assert s3.current_state == AttemptState.FAILED
+    assert "app.ts" in s3.evidence_ids
+
+    # 4. Python + Pyi targets -> accepted (proceeds to PREFLIGHTED)
+    praxis_py = PraxisIR(
+        task_id="t-py",
+        intent="test",
+        workspace=str(workspace),
+        target_files=["module.py", "module.pyi"],
+    )
+    e4 = AttemptEngine(state_dir / "4")
+    e4.start(praxis_py)
+    e4.advance("att-t-py")
+    e4.advance("att-t-py")
+    s4 = e4.advance("att-t-py")
+    assert s4.current_state in (AttemptState.PREFLIGHTED, AttemptState.FAILED)
+    # verify not failed for unsupported language
+    events4 = e4._read_events("att-t-py")
+    assert not any(e.reason_code == "LANGUAGE_APPLICATION_UNSUPPORTED" for e in events4)
+
+    # 5. No target files -> no false rejection
+    praxis_none = PraxisIR(
+        task_id="t-none", intent="test", workspace=str(workspace), target_files=[]
+    )
+    e5 = AttemptEngine(state_dir / "5")
+    e5.start(praxis_none)
+    e5.advance("att-t-none")
+    e5.advance("att-t-none")
+    e5.advance("att-t-none")
+    events5 = e5._read_events("att-t-none")
+    assert not any(e.reason_code == "LANGUAGE_APPLICATION_UNSUPPORTED" for e in events5)
 
 
 def test_contextual_memory_retention_and_gc() -> None:

@@ -122,13 +122,18 @@ class AttemptEngine:
             )
 
         elif curr == AttemptState.LANGUAGE_RESOLVED:
-            has_py = any(f.endswith(".py") or f.endswith(".pyi") for f in praxis.target_files)
-            if praxis.target_files and not has_py:
+            unsupported_targets = tuple(
+                target
+                for target in praxis.target_files
+                if not target.endswith((".py", ".pyi"))
+            )
+            if unsupported_targets:
                 self._transition(
                     attempt_id,
                     curr,
                     AttemptState.FAILED,
                     "LANGUAGE_APPLICATION_UNSUPPORTED",
+                    evidence_ids=unsupported_targets,
                 )
                 return self.replay(attempt_id)
 
@@ -155,13 +160,18 @@ class AttemptEngine:
 
         elif curr == AttemptState.MEMORY_MATCHED:
             # Check non-python application restriction
-            has_py = any(f.endswith(".py") or f.endswith(".pyi") for f in praxis.target_files)
-            if praxis.target_files and not has_py:
+            unsupported_targets = tuple(
+                target
+                for target in praxis.target_files
+                if not target.endswith((".py", ".pyi"))
+            )
+            if unsupported_targets:
                 self._transition(
                     attempt_id,
                     curr,
                     AttemptState.FAILED,
                     "LANGUAGE_APPLICATION_UNSUPPORTED",
+                    evidence_ids=unsupported_targets,
                 )
                 return self.replay(attempt_id)
 
