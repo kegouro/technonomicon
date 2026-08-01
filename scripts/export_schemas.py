@@ -10,6 +10,7 @@ from pharos_technikon.models import (
     RecipeManifest,
     VerificationReport,
 )
+from pharos_technikon.repository import RepositoryProfile
 from pharos_technikon.tools.protocol import (
     RecipeApplyRequest,
     RecipeInspectRequest,
@@ -28,6 +29,7 @@ models = {
     "application-plan.schema.json": ApplicationPlan,
     "recipe-context-bundle.schema.json": RecipeContextBundle,
     "verification-report.schema.json": VerificationReport,
+    "repository-profile.schema.json": RepositoryProfile,
     "recipe-search-request.schema.json": RecipeSearchRequest,
     "recipe-inspect-request.schema.json": RecipeInspectRequest,
     "recipe-plan-request.schema.json": RecipePlanRequest,
