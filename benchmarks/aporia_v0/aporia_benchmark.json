@@ -1,0 +1,17 @@
+{
+  "status": "SEED_ONLY_NOT_FROZEN",
+  "claims_allowed": false,
+  "case_count": 10,
+  "cases": [
+    "mod_not_found_numpy",
+    "mypy_missing_yaml_stubs",
+    "ruff_e501_line_too_long",
+    "mypy_literal_mismatch",
+    "syntax_error_malformed_method",
+    "zip_command_not_found",
+    "git_diff_check_whitespace",
+    "version_metadata_mismatch",
+    "stale_profile_hash",
+    "legacy_canonical_class_mismatch"
+  ]
+}

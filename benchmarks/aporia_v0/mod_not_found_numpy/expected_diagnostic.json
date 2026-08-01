@@ -1,0 +1,6 @@
+{
+  "tool_family": "python",
+  "phase": "execution",
+  "exception_type": "ModuleNotFoundError",
+  "diagnostic_codes": ["missing_module:numpy"]
+}
