@@ -14,7 +14,7 @@ def test_technikon_doctor_reports_canonical_identity(capsys, monkeypatch, tmp_pa
 
     assert status == 0
     assert payload["project"] == "Pharos Technikon"
-    assert payload["version"] == "0.1.0a2"
+    assert payload["version"] == "0.1.0a3"
     assert payload["invoked_as"] == "technikon"
     assert payload["model_required"] is False
     assert payload["default_registry"].endswith(".technikon/registry.sqlite")
