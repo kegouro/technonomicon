@@ -1,0 +1,236 @@
+{
+  "$defs": {
+    "ParameterKind": {
+      "enum": [
+        "identifier",
+        "dotted_name",
+        "integer",
+        "non_negative_integer",
+        "positive_integer",
+        "float",
+        "non_negative_float",
+        "boolean",
+        "enum",
+        "literal_string",
+        "literal_number",
+        "path_relative",
+        "python_type_expression",
+        "existing_symbol_reference",
+        "import_path",
+        "axis",
+        "shape_expression",
+        "exception_type"
+      ],
+      "title": "ParameterKind",
+      "type": "string"
+    },
+    "ResolvedParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ParameterKind"
+        },
+        "source": {
+          "enum": [
+            "user",
+            "recipe_default",
+            "repository_inference",
+            "resolver"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        },
+        "validated": {
+          "title": "Validated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "source",
+        "value",
+        "validated"
+      ],
+      "title": "ResolvedParameter",
+      "type": "object"
+    },
+    "ResolvedParameters": {
+      "additionalProperties": false,
+      "properties": {
+        "recipe_id": {
+          "title": "Recipe Id",
+          "type": "string"
+        },
+        "recipe_version": {
+          "title": "Recipe Version",
+          "type": "string"
+        },
+        "parameters": {
+          "items": {
+            "$ref": "#/$defs/ResolvedParameter"
+          },
+          "title": "Parameters",
+          "type": "array"
+        },
+        "unresolved": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Unresolved",
+          "type": "array"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "recipe_id",
+        "recipe_version",
+        "parameters"
+      ],
+      "title": "ResolvedParameters",
+      "type": "object"
+    },
+    "RiskLevel": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "plan_id": {
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "recipe_id": {
+      "title": "Recipe Id",
+      "type": "string"
+    },
+    "recipe_version": {
+      "title": "Recipe Version",
+      "type": "string"
+    },
+    "workspace": {
+      "title": "Workspace",
+      "type": "string"
+    },
+    "target_path": {
+      "title": "Target Path",
+      "type": "string"
+    },
+    "operation": {
+      "enum": [
+        "insert_module_members",
+        "create_file"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "resolved_parameters": {
+      "$ref": "#/$defs/ResolvedParameters"
+    },
+    "rendered_payload": {
+      "title": "Rendered Payload",
+      "type": "string"
+    },
+    "required_imports": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Imports",
+      "type": "array"
+    },
+    "expected_symbols": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Expected Symbols",
+      "type": "array"
+    },
+    "preconditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+    },
+    "validation_commands": {
+      "default": [],
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Validation Commands",
+      "type": "array"
+    },
+    "risk_level": {
+      "$ref": "#/$defs/RiskLevel"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "registry_hash": {
+      "title": "Registry Hash",
+      "type": "string"
+    },
+    "target_file_sha256_before": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Target File Sha256 Before"
+    }
+  },
+  "required": [
+    "plan_id",
+    "request_id",
+    "recipe_id",
+    "recipe_version",
+    "workspace",
+    "target_path",
+    "operation",
+    "resolved_parameters",
+    "rendered_payload",
+    "required_imports",
+    "expected_symbols",
+    "preconditions",
+    "risk_level",
+    "confidence",
+    "registry_hash",
+    "target_file_sha256_before"
+  ],
+  "title": "ApplicationPlan",
+  "type": "object"
+}

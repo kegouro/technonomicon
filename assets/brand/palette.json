@@ -1,0 +1,23 @@
+{
+  "brand": "Pharos Technikon",
+  "palette_version": "1.0.0",
+  "colors": {
+    "obsidian": "#0B0D0F",
+    "graphite": "#15191D",
+    "iron": "#252B31",
+    "pharos_amber": "#F5A72C",
+    "signal_orange": "#FF7A3C",
+    "bone": "#E7E1D5",
+    "fog": "#9CA3AA",
+    "ash": "#626A72",
+    "failure_red": "#B85C58"
+  },
+  "rules": {
+    "forbidden_primary_hues": ["cyan", "startup-purple", "ai-green"],
+    "verified_state": "bone",
+    "active_state": "pharos_amber",
+    "warning_state": "signal_orange",
+    "unknown_state": "ash",
+    "failure_state": "failure_red"
+  }
+}

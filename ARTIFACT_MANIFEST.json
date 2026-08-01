@@ -1,0 +1,925 @@
+{
+  "artifact": "Pharos Technikon source repository",
+  "version": "0.1.0a2",
+  "codename": "First Light / Technikon Identity Cut",
+  "generated_at_utc": "2026-08-01T05:12:38.006762+00:00",
+  "file_count": 181,
+  "total_bytes": 399371,
+  "excluded": [
+    ".DS_Store",
+    ".git",
+    ".ppm",
+    ".technikon",
+    ".venv",
+    "ARTIFACT_MANIFEST.json",
+    "build",
+    "dist"
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "size_bytes": 842,
+      "sha256": "b7077f839683dfff6940c7beb0661546576930a72ca8c165571270df67fd81d8"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 167,
+      "sha256": "409507a6ef993bfb824511bf54e5569da8054f00e15ad88f9a6d2ea7bd6d1e51"
+    },
+    {
+      "path": "AGENTS.md",
+      "size_bytes": 1668,
+      "sha256": "23953c4efdd13015c6a8219b528d0745395a14ec9f69994d67b2335ecce84cdd"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size_bytes": 1858,
+      "sha256": "1f5fa0f0b92a0ba9c9b066465ae132704d9ceb59fd90bf811ee15d30b69a6e46"
+    },
+    {
+      "path": "CITATION.cff",
+      "size_bytes": 357,
+      "sha256": "6f24c954da8ea65d09fcd783bf61a1a19e07d71ac74f7caa899946ef14f76861"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "size_bytes": 1653,
+      "sha256": "118f45134b096fd63a77f91fa78513a0ea631659a62f12dfdeccef81af083bbf"
+    },
+    {
+      "path": "Makefile",
+      "size_bytes": 503,
+      "sha256": "a19b3e2d4a66d0626b67d75847b702fd4628cb444d8e5fce49740afc5cf1a08a"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 14547,
+      "sha256": "c6aa5aba7e80d7554d6ad99b76de96981c62af2327938f5ede1e84ef630ec42f"
+    },
+    {
+      "path": "SECURITY.md",
+      "size_bytes": 428,
+      "sha256": "c1263496302058f0096bf8fa5400258582a3aa3ba0260394857e4ff284a48995"
+    },
+    {
+      "path": "VERSION",
+      "size_bytes": 8,
+      "sha256": "9d5ee9e6c62246d4e1e43c7de0c9583ab222282799e92c5738d560c0ff414f28"
+    },
+    {
+      "path": "assets/brand/README.md",
+      "size_bytes": 1094,
+      "sha256": "7c7f6174084db2e35abea4945548a19b66712afb65c1fa60414563596cfd79f3"
+    },
+    {
+      "path": "assets/brand/palette.json",
+      "size_bytes": 574,
+      "sha256": "9c905ead08eb720bc301be8c40b9481a9c116687ffdb41f12742f0086330f3d6"
+    },
+    {
+      "path": "assets/brand/technikon-banner.png",
+      "size_bytes": 73224,
+      "sha256": "87d8f8e8df1a2143b1edafde341897ce1b60a2daca4029613f95d5967a2ba6f3"
+    },
+    {
+      "path": "assets/brand/technikon-banner.svg",
+      "size_bytes": 2712,
+      "sha256": "a12f0c3c12d387005c351aedd944d7ebc4b2e18ecfe015f1e53e32ceb2e74369"
+    },
+    {
+      "path": "assets/brand/technikon-mark.png",
+      "size_bytes": 7273,
+      "sha256": "aa0b724dd4a6b44a2b889fca5f350704ab60f2f880f40bffd528bb5a2903bdb5"
+    },
+    {
+      "path": "assets/brand/technikon-mark.svg",
+      "size_bytes": 1084,
+      "sha256": "07934ba34fef346e0d2c24531ea7f3ccf8d55cc2fa6693e9e21193fdb7be75cb"
+    },
+    {
+      "path": "assets/brand/technikon-wordmark.png",
+      "size_bytes": 40650,
+      "sha256": "f61aa9ea097d794980ce409e94b3c651b508d147e909436d60ec33170767e58d"
+    },
+    {
+      "path": "assets/brand/technikon-wordmark.svg",
+      "size_bytes": 1474,
+      "sha256": "22ce8b1be7c4f119ffedb61ffab87105aed019c7074fd1b458ea1e436b8f3599"
+    },
+    {
+      "path": "benchmarks/technikon_v1/README.md",
+      "size_bytes": 434,
+      "sha256": "c4a7e0a08c2dbdc0568bdcbfcb50f4d217e00e5ff4efeb57ddf7a0a61e62c609"
+    },
+    {
+      "path": "benchmarks/technikon_v1/cases.jsonl",
+      "size_bytes": 700,
+      "sha256": "8579b5fa297263b966f64fa10e87a4edfe9ad94a96b1769377f5ce60acdb1742"
+    },
+    {
+      "path": "benchmarks/technikon_v1/manifest.json",
+      "size_bytes": 237,
+      "sha256": "35493845d43bc0666417b66c8bbfa595600a0bc1418b4c30fab6e20e30fa3d14"
+    },
+    {
+      "path": "contracts/identity_binding.json",
+      "size_bytes": 827,
+      "sha256": "165818a6a82f99f1385bf29810b4170ab28f5a8c6a68e17a9213205a8c270c46"
+    },
+    {
+      "path": "contracts/immutable_contracts.json",
+      "size_bytes": 4826,
+      "sha256": "8d015db9bf6e6c375b6ac4d761c8e78b47aa423ab8a2a45be016fc4a481dbed9"
+    },
+    {
+      "path": "contracts/immutable_contracts.sha256",
+      "size_bytes": 91,
+      "sha256": "f71646187e9c24da0e2a7964c809bd2ba21c81956f3fcb1fff63f1501939502a"
+    },
+    {
+      "path": "docs/ANTIGRAVITY_HANDOFF.md",
+      "size_bytes": 1752,
+      "sha256": "5db30780aafd8af6ea618af736a10b7aaa0babb05b762dc18cc8713077c67e6c"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "size_bytes": 3324,
+      "sha256": "ed34644aaf98da998976fc223235bc405fbf3aeefa1425a0c103a076bf761f8e"
+    },
+    {
+      "path": "docs/CONTRACTS_IMMUTABLE.md",
+      "size_bytes": 2624,
+      "sha256": "fbe4fb75eb4082859bc1154510c85297a005a068612bbf5c636117f19e228b32"
+    },
+    {
+      "path": "docs/DOMAIN_ADAPTERS.md",
+      "size_bytes": 1285,
+      "sha256": "c17a64cdf9baa9e6d70bf2f0331354c168117a718e3743c67036a074d7b1628a"
+    },
+    {
+      "path": "docs/IDENTITY.md",
+      "size_bytes": 3665,
+      "sha256": "b66a180ce12d577ef9fd01b875921b2f5c0be8c084c1a617c5e571fa30b81e53"
+    },
+    {
+      "path": "docs/LICENSE_DECISION.md",
+      "size_bytes": 527,
+      "sha256": "858abf1143df2f56c1509294e047e8f635a2bcac51791e5e3d65a1747282f861"
+    },
+    {
+      "path": "docs/MIGRATION_FROM_PPM.md",
+      "size_bytes": 2382,
+      "sha256": "1ce945cc9bcfc702ef863e3caf5558ac0da577d116ee47b8b60eba553fea370e"
+    },
+    {
+      "path": "docs/ORIGIN_TRACEABILITY.md",
+      "size_bytes": 977,
+      "sha256": "64e85e66705da687e98c6832b95fc41b166f0d885aa67dd4b119a51a3b251b9a"
+    },
+    {
+      "path": "docs/PROJECT_CHARTER.md",
+      "size_bytes": 1442,
+      "sha256": "ae1c21711d24d103ad7e02555b1027cfc3e617b7b98ea42bfc613b6c69d1428f"
+    },
+    {
+      "path": "docs/REPO_CREATION_CHECKLIST.md",
+      "size_bytes": 1182,
+      "sha256": "ebfde5045a57bd006c138600b9280005d7c67f9a81878279e7fb0ecea40619d3"
+    },
+    {
+      "path": "docs/RESEARCH_BASIS.md",
+      "size_bytes": 3771,
+      "sha256": "6824076326c4a96b072980f54d8c475e2a5c7caaf82a10795cfff42d5e6c2784"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "size_bytes": 2044,
+      "sha256": "25b842282b1ac4eb549bc8e7d42773561b4d3db672544042902fc8afb6f74cab"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "size_bytes": 1450,
+      "sha256": "942075f9b3c5e0e1a153ce4c3c76ea51f10c05a3ff32d757672f390cc5c930cb"
+    },
+    {
+      "path": "docs/adr/0001-filesystem-source-of-truth.md",
+      "size_bytes": 258,
+      "sha256": "54d39e6467cc68fa3a15a8a690df8761fadee6954b66cdaad32b1c999d96822f"
+    },
+    {
+      "path": "docs/adr/0002-progressive-hydration.md",
+      "size_bytes": 230,
+      "sha256": "f7c75263735dadf474ab0ff0ea59ccafd72e9f61de5d7ebfbb1dc7f24d51266f"
+    },
+    {
+      "path": "docs/adr/0003-typed-placeholders.md",
+      "size_bytes": 213,
+      "sha256": "d6eb7a9b2808eb1bdfe3321fa61a046b87ed6e62ab64e4b6ae9095008c68b13b"
+    },
+    {
+      "path": "docs/adr/0004-deterministic-first.md",
+      "size_bytes": 232,
+      "sha256": "2411862a8463b49617aff32f76627b61524ae380dce69bfe008902de84515f66"
+    },
+    {
+      "path": "docs/adr/0005-hash-bound-transactions.md",
+      "size_bytes": 232,
+      "sha256": "dea25d71d304592e1187e989b91114d9756c9ea48e5a384d12d456b4ec891e9d"
+    },
+    {
+      "path": "docs/adr/0006-technikon-identity-and-compatibility.md",
+      "size_bytes": 2064,
+      "sha256": "0035e28e260bbf4ffdd6d6c44acffb9d2d280deb2eb33c91a7971e76eb8c2d60"
+    },
+    {
+      "path": "examples/demo_target.py",
+      "size_bytes": 101,
+      "sha256": "b7a4ad4cc66fd5440fe538cac87655a8221dd185f224667898c2a2a0f72f8a56"
+    },
+    {
+      "path": "examples/run_demo.sh",
+      "size_bytes": 469,
+      "sha256": "a3a850e42fda0db53a9ece8ccd2e9bcdbeef4b9781de97fe66924e0d3fed63d3"
+    },
+    {
+      "path": "provenance/kegoslabai/KegOSLabAI_BLUEPRINT.json",
+      "size_bytes": 8215,
+      "sha256": "efed69d2fb91b96586695ebafbd731f0428534758e8d196ab86996e6a19ab31b"
+    },
+    {
+      "path": "provenance/kegoslabai/KegOSLabAI_PLAN_MAESTRO.md",
+      "size_bytes": 45546,
+      "sha256": "2c5575eaa09f07d27575020e96e0e675a0f6c989d07fd78444e273aef71530d0"
+    },
+    {
+      "path": "provenance/kegoslabai/README.md",
+      "size_bytes": 212,
+      "sha256": "44971e7536025e8bd0cc76a25b359208312f5e0ffd85fa6ff03b4b32139afe59"
+    },
+    {
+      "path": "pyproject.toml",
+      "size_bytes": 1354,
+      "sha256": "f08108b8a89c43c0fe006faae5e6bdda706462d7c2b3518331ee08eb22f61d46"
+    },
+    {
+      "path": "recipes/global/pydantic/strict_model/card.md",
+      "size_bytes": 85,
+      "sha256": "65760e3aa9242ba3dac646cea0acaede7ad20f9b9f45ada720b360cfc53bae0c"
+    },
+    {
+      "path": "recipes/global/pydantic/strict_model/contract.md",
+      "size_bytes": 154,
+      "sha256": "9c70caec5e2e542d7daa942c1f0df11291130bd4d41c7c8d0f2bc5c6609695c7"
+    },
+    {
+      "path": "recipes/global/pydantic/strict_model/examples.md",
+      "size_bytes": 111,
+      "sha256": "2a0016881073a6d7ad7c8cda3e3111ed3dee9c8d11e14eaa291f69c299b4a6d8"
+    },
+    {
+      "path": "recipes/global/pydantic/strict_model/manifest.yaml",
+      "size_bytes": 1778,
+      "sha256": "56ced7258622dba1d3545ecb1dc5c1b8070d645500d6217a35d47d0933c8d870"
+    },
+    {
+      "path": "recipes/global/pydantic/strict_model/template.py.tpl",
+      "size_bytes": 157,
+      "sha256": "bb72fbb556d7c3bc3c95bdf360f980a26ff92beaba509858eb8dd5d5b60efcf1"
+    },
+    {
+      "path": "recipes/global/pytest/numeric_parameter_matrix/card.md",
+      "size_bytes": 92,
+      "sha256": "ccb940cb49b093d2bd05351825b3857ca528a859191b84b45a45d4ff78f05085"
+    },
+    {
+      "path": "recipes/global/pytest/numeric_parameter_matrix/contract.md",
+      "size_bytes": 157,
+      "sha256": "25e539dad87dc4e820addbe537a8db1d463733ed679b8c0ac465dc696b7d2adb"
+    },
+    {
+      "path": "recipes/global/pytest/numeric_parameter_matrix/examples.md",
+      "size_bytes": 139,
+      "sha256": "ae833a3d8d64bcbdd192af5eb9aca89d73d0cc71c3110712885082c3752c74a9"
+    },
+    {
+      "path": "recipes/global/pytest/numeric_parameter_matrix/manifest.yaml",
+      "size_bytes": 2025,
+      "sha256": "215ed43e2975c889f664545a149ea47028e52f2ed853fa2be1bfc0db8fe778a1"
+    },
+    {
+      "path": "recipes/global/pytest/numeric_parameter_matrix/template.py.tpl",
+      "size_bytes": 275,
+      "sha256": "d8c51e5fcfbacd9cc490716fd6b024eabb2ab48169241b99bcded60e274af7e7"
+    },
+    {
+      "path": "recipes/global/python/append_jsonl_event/card.md",
+      "size_bytes": 90,
+      "sha256": "4d0ee320d39fd3014bd1f85a051061ac3d1e2cd41b9850913c0acd7cedd326a1"
+    },
+    {
+      "path": "recipes/global/python/append_jsonl_event/contract.md",
+      "size_bytes": 124,
+      "sha256": "b6a766a2ce072f7855824b75b17e0d79c9738d61ed3896ec1e1822a9bac8bffb"
+    },
+    {
+      "path": "recipes/global/python/append_jsonl_event/examples.md",
+      "size_bytes": 112,
+      "sha256": "d98b9d2a6385295eba84b06fd7a0350ae273a768c5e97da59e40365bc1eb4708"
+    },
+    {
+      "path": "recipes/global/python/append_jsonl_event/manifest.yaml",
+      "size_bytes": 1943,
+      "sha256": "103063237ee95d583d399dfcd27997a23f057ed0cfad35a4d158110a2d59d166"
+    },
+    {
+      "path": "recipes/global/python/append_jsonl_event/template.py.tpl",
+      "size_bytes": 428,
+      "sha256": "decef9aaec18171f45e4add0ebf7d6c317962775a75eb9ab7a1bacab33175009"
+    },
+    {
+      "path": "recipes/global/python/atomic_text_write/card.md",
+      "size_bytes": 94,
+      "sha256": "08de56b4e6310f01d49e4cae7ebb12bb3c0a411472803527fbf9cdbafb4e764c"
+    },
+    {
+      "path": "recipes/global/python/atomic_text_write/contract.md",
+      "size_bytes": 125,
+      "sha256": "a8ae37660e863c3b0848476f721c3f04fc255b32d25565ad652a0b018c6e67b1"
+    },
+    {
+      "path": "recipes/global/python/atomic_text_write/examples.md",
+      "size_bytes": 114,
+      "sha256": "6bcb569c7d302bf0fd92a1d173cf88082b6da86c4520ff5f22a49d7706adbf43"
+    },
+    {
+      "path": "recipes/global/python/atomic_text_write/manifest.yaml",
+      "size_bytes": 1967,
+      "sha256": "5bbbacd9facd118d82834babc61b89201e7c8f7affc9e65297fa8e6cdd39ced1"
+    },
+    {
+      "path": "recipes/global/python/atomic_text_write/template.py.tpl",
+      "size_bytes": 700,
+      "sha256": "9fe39400e4dc8974648ecb6d2fd2ed260962e39f58000772685fde4e67e83588"
+    },
+    {
+      "path": "recipes/scientific/numpy/normalize_axis/card.md",
+      "size_bytes": 126,
+      "sha256": "840ad3d269c212e7cd6a378af1c9fe09e7aaeb49e3ff51cba5dcf42047969e35"
+    },
+    {
+      "path": "recipes/scientific/numpy/normalize_axis/contract.md",
+      "size_bytes": 195,
+      "sha256": "b42a3afff2671b3face1462b2dfe26c22dcba36a7b7babc075e200d481b286b5"
+    },
+    {
+      "path": "recipes/scientific/numpy/normalize_axis/examples.md",
+      "size_bytes": 132,
+      "sha256": "6a4dbb34b16c7f8ba30be80ddb6d5fb914865a8c7135eafa5f690e5bccc4ef20"
+    },
+    {
+      "path": "recipes/scientific/numpy/normalize_axis/manifest.yaml",
+      "size_bytes": 2415,
+      "sha256": "7e746f0a362ee8381a6b7902a0c70f857883f54911057fdd16d1f20ad91d17c2"
+    },
+    {
+      "path": "recipes/scientific/numpy/normalize_axis/template.py.tpl",
+      "size_bytes": 749,
+      "sha256": "4f220e8359fd8bdf12c8f887ba616a7351763b886caed5787418748ff2498d02"
+    },
+    {
+      "path": "recipes/scientific/numpy/require_finite/card.md",
+      "size_bytes": 86,
+      "sha256": "7ceb5b66329da48c381ae2748480e47d0ff03bb8d897724aedbd587b71b0cd53"
+    },
+    {
+      "path": "recipes/scientific/numpy/require_finite/contract.md",
+      "size_bytes": 116,
+      "sha256": "31b5adbea32185753754529e854e4c8dab88c76602598e3afa3397947452213c"
+    },
+    {
+      "path": "recipes/scientific/numpy/require_finite/examples.md",
+      "size_bytes": 78,
+      "sha256": "9350cd6d82a22ade2be04e026301d0da3677cdd0ce64b7edd73eca775a65e4d6"
+    },
+    {
+      "path": "recipes/scientific/numpy/require_finite/manifest.yaml",
+      "size_bytes": 1964,
+      "sha256": "a744f2fd4d23c29655cc4a3c38301a615ac2c71eecf2b247fb7f543ebb52bc4b"
+    },
+    {
+      "path": "recipes/scientific/numpy/require_finite/template.py.tpl",
+      "size_bytes": 292,
+      "sha256": "b6d1a4f78063f5c43b63878864bff0fddb866f7712d8d018c07272064ac2711f"
+    },
+    {
+      "path": "recipes/scientific/numpy/safe_divide/card.md",
+      "size_bytes": 95,
+      "sha256": "c9d81c948f3e222969dea57a1b1573834f4c40b05b3b522e3f605ec5e7aa0008"
+    },
+    {
+      "path": "recipes/scientific/numpy/safe_divide/contract.md",
+      "size_bytes": 119,
+      "sha256": "213b8f8cef1de3378a7a7c69271924416fe396e72e655c40c5454bfe003e10e8"
+    },
+    {
+      "path": "recipes/scientific/numpy/safe_divide/examples.md",
+      "size_bytes": 102,
+      "sha256": "cff04fc382911f3709e464c64ae297265ca86999d1bb48864a38bcb58970f497"
+    },
+    {
+      "path": "recipes/scientific/numpy/safe_divide/manifest.yaml",
+      "size_bytes": 2074,
+      "sha256": "8820caf897897d1db84033689833d59481af06c854e35d671f346be1a6e37c83"
+    },
+    {
+      "path": "recipes/scientific/numpy/safe_divide/template.py.tpl",
+      "size_bytes": 478,
+      "sha256": "b767b2b186fd2760c3e3ecf9788e68ebd2fcdd438d96462bda21665b387d3d83"
+    },
+    {
+      "path": "recipes/scientific/numpy/validate_numeric_array/card.md",
+      "size_bytes": 92,
+      "sha256": "6dcb5292d2f2c5c09cd537871e8d51b64326854485b1d36380803339ef1e652e"
+    },
+    {
+      "path": "recipes/scientific/numpy/validate_numeric_array/contract.md",
+      "size_bytes": 104,
+      "sha256": "8b568ac1a43bdc68b0ca7bb3d42330214fc1356443a315393b81bd153825c341"
+    },
+    {
+      "path": "recipes/scientific/numpy/validate_numeric_array/examples.md",
+      "size_bytes": 137,
+      "sha256": "3c4e5a54190ee2270c5473127b57877d3d14d59fb10ec4b95d851bc445da63f2"
+    },
+    {
+      "path": "recipes/scientific/numpy/validate_numeric_array/manifest.yaml",
+      "size_bytes": 1974,
+      "sha256": "0f5bbc062db0fd586f0cade9465ae4e8392efbc132db79bb7b4656fa88f02ca8"
+    },
+    {
+      "path": "recipes/scientific/numpy/validate_numeric_array/template.py.tpl",
+      "size_bytes": 345,
+      "sha256": "c02d604c26764e47f3feed387c3801f712eaf8bc2a59c38a5cf1bea894b1698b"
+    },
+    {
+      "path": "reports/FIRST_LIGHT_VALIDATION.md",
+      "size_bytes": 1450,
+      "sha256": "c3b7f5946ce5d90bd173df2891cae56f3f71725c766e6d04a95483264b9923b6"
+    },
+    {
+      "path": "reports/TECHNIKON_IDENTITY_VALIDATION.md",
+      "size_bytes": 5728,
+      "sha256": "2d1ebe22ef4a6ce66fdc19d333d45402d717e15184e4f5f825a6cd3e1bd55c2e"
+    },
+    {
+      "path": "reports/seed_benchmark.json",
+      "size_bytes": 2128,
+      "sha256": "3f559436ba7f38858b5fb3125600d2f008aedbc0c44eed20b06c49dc29e562d1"
+    },
+    {
+      "path": "schemas/application-plan.schema.json",
+      "size_bytes": 4902,
+      "sha256": "9f9d02c786ac6f63d30603a66a40c964c4631195b6080308fe4b411d6c712484"
+    },
+    {
+      "path": "schemas/intent.schema.json",
+      "size_bytes": 2398,
+      "sha256": "e819cc186edb3943889546764472ea2acfab4c01535c7cac1b0c6d82f216517b"
+    },
+    {
+      "path": "schemas/recipe-apply-request.schema.json",
+      "size_bytes": 322,
+      "sha256": "8c8bd5738fb08f5e1014b82de8388f15602dcabe64dbff44be9ac1cc635aff39"
+    },
+    {
+      "path": "schemas/recipe-context-bundle.schema.json",
+      "size_bytes": 2098,
+      "sha256": "7c8ff0c3c9bb4f56563a1aabf3dedf4ce045e932100c001f8675a0bd5c0a0d47"
+    },
+    {
+      "path": "schemas/recipe-inspect-request.schema.json",
+      "size_bytes": 634,
+      "sha256": "ed0436a2f5d450bffb69069178ce7718b0966fb53aaee85f9c2fcf119a19f070"
+    },
+    {
+      "path": "schemas/recipe-manifest.schema.json",
+      "size_bytes": 14430,
+      "sha256": "e8c517ab1c2a8ccd75a67b5ee94ef65c73bcbd14a34c73db577ae6446dfb76a6"
+    },
+    {
+      "path": "schemas/recipe-plan-request.schema.json",
+      "size_bytes": 533,
+      "sha256": "9d5c94f3f6ebf107fb57544e785cbbb2885f493632269bb31d5518e82b1cf012"
+    },
+    {
+      "path": "schemas/recipe-search-request.schema.json",
+      "size_bytes": 684,
+      "sha256": "2c25ba85445c62e330e9342c9375ea13f76ee67f28a02e100eb6868be85219ba"
+    },
+    {
+      "path": "schemas/tool-result.schema.json",
+      "size_bytes": 1179,
+      "sha256": "907c7794fbf7fb988dd37cf7b562278878900bd0b87f8f4e7e38a11203a5a024"
+    },
+    {
+      "path": "schemas/verification-report.schema.json",
+      "size_bytes": 2319,
+      "sha256": "37aca71be1bbb25e6b823fcf04100dfe9f17de186591d7d66794871b491fee0c"
+    },
+    {
+      "path": "scripts/export_schemas.py",
+      "size_bytes": 1238,
+      "sha256": "7774f378cd7e284ce02c67136e783db80d43a49c1c323ba65c4743deb74d918c"
+    },
+    {
+      "path": "scripts/regenerate_legacy_shims.py",
+      "size_bytes": 2074,
+      "sha256": "4a4aec28d7b37e5f9d9d64726d211193f7887ab90f31f2643c1f8570d563dbd2"
+    },
+    {
+      "path": "scripts/run_seed_benchmark.py",
+      "size_bytes": 2466,
+      "sha256": "6bc69e4f0b46f7e83e70647a3173657230adc1fdeb03c9ada593d48f4e53c95e"
+    },
+    {
+      "path": "scripts/validate_brand.py",
+      "size_bytes": 1892,
+      "sha256": "19598e1f4d7c58e8a7852b5e9ff4c02ad153270080f7cf3a84fecc202b5dedb9"
+    },
+    {
+      "path": "scripts/validate_release.py",
+      "size_bytes": 898,
+      "sha256": "145f2603664fac29ebdb6a9457377c9328a543dd3d21f2269b1e7ac5f23e1179"
+    },
+    {
+      "path": "src/pharos_procedural_memory/__init__.py",
+      "size_bytes": 290,
+      "sha256": "2cbf6476219dbaf0a34feb69010a33408fd3dd663b749acca7d125f335bfe1be"
+    },
+    {
+      "path": "src/pharos_procedural_memory/application/__init__.py",
+      "size_bytes": 249,
+      "sha256": "209de6998b1cc96e5e0fb91bd8200e2badb73846c51089b1b879dfbe5b26906e"
+    },
+    {
+      "path": "src/pharos_procedural_memory/application/editor.py",
+      "size_bytes": 263,
+      "sha256": "cc455cdb5ab7c8719bd4522f0967ab7f085f51e259616eb119d6709e1cb2b511"
+    },
+    {
+      "path": "src/pharos_procedural_memory/application/planner.py",
+      "size_bytes": 265,
+      "sha256": "3fd041b02b00616407cea3cf8ea8b955a0d45494e205c3f9830eaa853dcac7f4"
+    },
+    {
+      "path": "src/pharos_procedural_memory/application/python_ast.py",
+      "size_bytes": 271,
+      "sha256": "b578d979baa460fb2ec186a3e99f13a14a957e5dc2bd5663e3159bb31ea02b41"
+    },
+    {
+      "path": "src/pharos_procedural_memory/application/transaction.py",
+      "size_bytes": 273,
+      "sha256": "999e060dda78a832f4ca3006afe4f1fac0ed327d94591509255513527568cdee"
+    },
+    {
+      "path": "src/pharos_procedural_memory/cli.py",
+      "size_bytes": 298,
+      "sha256": "a9b0cb573311a19c36c8375e44805bc871357ef0595f5a484a0942a637bb07c1"
+    },
+    {
+      "path": "src/pharos_procedural_memory/context/__init__.py",
+      "size_bytes": 241,
+      "sha256": "babb76d0250a6d6d19ed89e2f7ffe2800c6a4c0bfede80bfc5264b398f16f6af"
+    },
+    {
+      "path": "src/pharos_procedural_memory/context/compiler.py",
+      "size_bytes": 259,
+      "sha256": "4a02eeaf3b6f7415856087bfce80a13b2c0587313e895a514156d6b79739a135"
+    },
+    {
+      "path": "src/pharos_procedural_memory/enums.py",
+      "size_bytes": 237,
+      "sha256": "e98821ffedf473a607d410bd49f23ac5df1fd80eeb803f26ba04004da6709349"
+    },
+    {
+      "path": "src/pharos_procedural_memory/errors.py",
+      "size_bytes": 239,
+      "sha256": "a84e7d1b00f18d4dd9fe600c8d380101ab78eee8c96e168318590dc276039c5f"
+    },
+    {
+      "path": "src/pharos_procedural_memory/hashing.py",
+      "size_bytes": 241,
+      "sha256": "eb5ee8091bcaf92f85beacf13124009dbe18694e68573286804e3e18a919451a"
+    },
+    {
+      "path": "src/pharos_procedural_memory/models.py",
+      "size_bytes": 239,
+      "sha256": "ab72490feee366f873d1ad44bfec4d2d5a08a2e1a0288f312bb4cefb742cddd7"
+    },
+    {
+      "path": "src/pharos_procedural_memory/paths.py",
+      "size_bytes": 237,
+      "sha256": "a45d9499c1317f2e1cb0d0bd969e472b6fa989fda731a4d65a32bd9045b792d3"
+    },
+    {
+      "path": "src/pharos_procedural_memory/py.typed",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/pharos_procedural_memory/registry/__init__.py",
+      "size_bytes": 243,
+      "sha256": "bfcb608ee92e2be09ea43a38df968478c12ab9825adc40d617cf9999ee4554ef"
+    },
+    {
+      "path": "src/pharos_procedural_memory/registry/compiler.py",
+      "size_bytes": 261,
+      "sha256": "0f23eb5df2019752f2b7d185a47e345ca1d6fcd4fe74f0d0da4deb26a0b50723"
+    },
+    {
+      "path": "src/pharos_procedural_memory/registry/package_loader.py",
+      "size_bytes": 273,
+      "sha256": "0533a2d8b5a69133322586e064f0decf0987d3ecaa38b16fdec30ad1534ccf52"
+    },
+    {
+      "path": "src/pharos_procedural_memory/registry/sqlite_registry.py",
+      "size_bytes": 275,
+      "sha256": "fc8ef4df84368c62b2ff02e2ba67263316ea1a4ab6d05e4cb96ec593c8596802"
+    },
+    {
+      "path": "src/pharos_procedural_memory/rendering/__init__.py",
+      "size_bytes": 245,
+      "sha256": "aeab0477b704c1c0ad089174c2507e2ed2c3f9c0076b29958b505ac60b99e832"
+    },
+    {
+      "path": "src/pharos_procedural_memory/rendering/parameters.py",
+      "size_bytes": 267,
+      "sha256": "48b4772f33f01ac245cfce33e28b2f2a4c2f95858665490a9e90d73421c17bbc"
+    },
+    {
+      "path": "src/pharos_procedural_memory/rendering/renderer.py",
+      "size_bytes": 263,
+      "sha256": "1a67a1a1d2d947ef58bc8e39f3ec3bc7ffda4e77e4a32ac5e5d32021d6d4a93f"
+    },
+    {
+      "path": "src/pharos_procedural_memory/retrieval/__init__.py",
+      "size_bytes": 245,
+      "sha256": "f6454a5b5f7574e88883e3a37ac661919351fc9afc374420f87c75e8aad21c8c"
+    },
+    {
+      "path": "src/pharos_procedural_memory/retrieval/backends.py",
+      "size_bytes": 263,
+      "sha256": "cb7805f6d570ffb9343689e8199ef0be355cbe83f5135fc285571180686b99f5"
+    },
+    {
+      "path": "src/pharos_procedural_memory/retrieval/fusion.py",
+      "size_bytes": 259,
+      "sha256": "630f80ba96732fb7f6afa2a024c7dad53868ebf7574dee6114acd2063fab91a4"
+    },
+    {
+      "path": "src/pharos_procedural_memory/retrieval/resolver.py",
+      "size_bytes": 263,
+      "sha256": "18daf85113888965060a5365f1bd84afa630fe1701cb97d2c55683ce82641696"
+    },
+    {
+      "path": "src/pharos_procedural_memory/tools/__init__.py",
+      "size_bytes": 237,
+      "sha256": "adbd36992606e496742ec26381fdb20210356acd6deedc078a7bb679c075c508"
+    },
+    {
+      "path": "src/pharos_procedural_memory/tools/protocol.py",
+      "size_bytes": 255,
+      "sha256": "75daf50fef8d9cc09d2cbad99a014537051ee6976ab3cbda33853f2f70da0560"
+    },
+    {
+      "path": "src/pharos_procedural_memory/verification/__init__.py",
+      "size_bytes": 251,
+      "sha256": "fc051011969a0fda9808292f826442db5cbf020656eab2dfedb954a301d288c1"
+    },
+    {
+      "path": "src/pharos_procedural_memory/verification/gate.py",
+      "size_bytes": 261,
+      "sha256": "e1d90013915ae24d4e444d130d8b30a2bf7498918a8388ace441947cd4019787"
+    },
+    {
+      "path": "src/pharos_technikon/__init__.py",
+      "size_bytes": 541,
+      "sha256": "15c965160cedfcd930a7834426f6d6adcbe59bb351b2ea3c08ea11b29bdd0065"
+    },
+    {
+      "path": "src/pharos_technikon/application/__init__.py",
+      "size_bytes": 148,
+      "sha256": "078c67bba05b361bc59fefcd651ab0b82bd91ea5da404ea5c4d5cd37d6218acb"
+    },
+    {
+      "path": "src/pharos_technikon/application/editor.py",
+      "size_bytes": 397,
+      "sha256": "3f05cb8032da19f21e3a4a0817516229aeeb731bccdfa8ecce73ecc8fa2837d4"
+    },
+    {
+      "path": "src/pharos_technikon/application/planner.py",
+      "size_bytes": 2569,
+      "sha256": "e01697b1802ff632b32dadcebb9245b1b2ee1c9fe1e834d4ef79fa54d1254772"
+    },
+    {
+      "path": "src/pharos_technikon/application/python_ast.py",
+      "size_bytes": 3097,
+      "sha256": "c050cd39abc4ae427506bca964ce173de6c83fe24ff22bbb76bef88f9f234cfa"
+    },
+    {
+      "path": "src/pharos_technikon/application/transaction.py",
+      "size_bytes": 3664,
+      "sha256": "85daa67afcf7e4d2201f747151f9061b3d0752f06922e66d059845b6f435afcc"
+    },
+    {
+      "path": "src/pharos_technikon/cli.py",
+      "size_bytes": 7482,
+      "sha256": "c484e7222a5e667d9cf979343aabf1f67ef79471e59b34cedd78ecaa062375cc"
+    },
+    {
+      "path": "src/pharos_technikon/context/__init__.py",
+      "size_bytes": 69,
+      "sha256": "34e8040206585ce62cdfc6c9fff1b1f76640471508c60cbb9cf225817fba4f5c"
+    },
+    {
+      "path": "src/pharos_technikon/context/compiler.py",
+      "size_bytes": 2318,
+      "sha256": "d3468514bb0d2a5fc15e117d369bf87dd920afcfa03b4e28ca75738a565f6540"
+    },
+    {
+      "path": "src/pharos_technikon/enums.py",
+      "size_bytes": 2020,
+      "sha256": "a5de374e3cd19e625c8b6eb51c8edbf5cee1060d0f1399a5e32f8c956d99f822"
+    },
+    {
+      "path": "src/pharos_technikon/errors.py",
+      "size_bytes": 639,
+      "sha256": "a1f0ad9a92f43b088a165f6501a88c2936a5a04609d416419ff6627b7ba6ff1b"
+    },
+    {
+      "path": "src/pharos_technikon/hashing.py",
+      "size_bytes": 680,
+      "sha256": "07a2537471070e46059df6ff8ea08b12670c3551faccf9d95e126a2cd751df41"
+    },
+    {
+      "path": "src/pharos_technikon/models.py",
+      "size_bytes": 8410,
+      "sha256": "21e66c7a6419660052109cbdeba34e68e3a6a88f43a2a00277db72f7fb167dab"
+    },
+    {
+      "path": "src/pharos_technikon/paths.py",
+      "size_bytes": 551,
+      "sha256": "21da870a3d20c100b0de0e5fedd7c470c3cb2a110be58da94cfdefccd35e093a"
+    },
+    {
+      "path": "src/pharos_technikon/py.typed",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/pharos_technikon/registry/__init__.py",
+      "size_bytes": 133,
+      "sha256": "01b9eef4d862b68f38c09051638c488256d381b1ec4061a136b4190c1d1f469a"
+    },
+    {
+      "path": "src/pharos_technikon/registry/compiler.py",
+      "size_bytes": 2047,
+      "sha256": "db72974094fae4beb5b83e7e2cd4b0ecc2de04a8fc2e7cbf36e3de741951b012"
+    },
+    {
+      "path": "src/pharos_technikon/registry/package_loader.py",
+      "size_bytes": 2771,
+      "sha256": "045f904b0c9b293560357d7f19a2f34b401e4eddba72bf3d9c77e2e057b9aab7"
+    },
+    {
+      "path": "src/pharos_technikon/registry/sqlite_registry.py",
+      "size_bytes": 11265,
+      "sha256": "341bd3a12a999209ed99730c1867ff8fffccd3056bb830faad1c8e96339d5c04"
+    },
+    {
+      "path": "src/pharos_technikon/rendering/__init__.py",
+      "size_bytes": 138,
+      "sha256": "f2160d4216644ca44b6162b832f061988751490812539d8a7f2580657c40ab9d"
+    },
+    {
+      "path": "src/pharos_technikon/rendering/parameters.py",
+      "size_bytes": 6671,
+      "sha256": "7eeefe8ef8d78b74455cfa0815235f837423fa3314fed1b3769dd399f8f13a5a"
+    },
+    {
+      "path": "src/pharos_technikon/rendering/renderer.py",
+      "size_bytes": 2125,
+      "sha256": "22e960842755ae5a3bde44addf113aa3003110cfd9a53e7027887131456bd6d3"
+    },
+    {
+      "path": "src/pharos_technikon/retrieval/__init__.py",
+      "size_bytes": 67,
+      "sha256": "4649a50847252d99f2c3256b9b608a6e153f9d11f038d8496f3714f37c0601f4"
+    },
+    {
+      "path": "src/pharos_technikon/retrieval/backends.py",
+      "size_bytes": 404,
+      "sha256": "d98fa1537186c4f87da5192bc8e73d0eb872a545825802d5c11f4665181ebba9"
+    },
+    {
+      "path": "src/pharos_technikon/retrieval/fusion.py",
+      "size_bytes": 412,
+      "sha256": "66d6328843eb2dba7435e606a4397750092c1876e244009362d290704dd1fb71"
+    },
+    {
+      "path": "src/pharos_technikon/retrieval/resolver.py",
+      "size_bytes": 2372,
+      "sha256": "40a730a1fb7c062af16779454e1dea1600913d3165782254e07a43489dcb27c1"
+    },
+    {
+      "path": "src/pharos_technikon/tools/__init__.py",
+      "size_bytes": 145,
+      "sha256": "86e20db37fdce4d481c7cfec54f724ed38cc6e49a92c8fa7b3a8ae252e490c19"
+    },
+    {
+      "path": "src/pharos_technikon/tools/protocol.py",
+      "size_bytes": 1115,
+      "sha256": "7743d3b103c926a1e5256204bbc41141407529f982e05104f9b1fd826d5e9e6f"
+    },
+    {
+      "path": "src/pharos_technikon/verification/__init__.py",
+      "size_bytes": 75,
+      "sha256": "12f469f541c0063ec9f466fdab3c9ad4aa48c940318766e7b1c1fee2ca9db9b3"
+    },
+    {
+      "path": "src/pharos_technikon/verification/gate.py",
+      "size_bytes": 745,
+      "sha256": "0e2d132522e931297fc24985177b176e106e17f483689e11344c4ce1455373f1"
+    },
+    {
+      "path": "tests/conftest.py",
+      "size_bytes": 540,
+      "sha256": "ab612f5317088541a4a9b7df74a9bea0fd91c3165d29270fbf40f1d8ce75478b"
+    },
+    {
+      "path": "tests/integration/test_application.py",
+      "size_bytes": 1521,
+      "sha256": "dca09adf5641b2d46fee437d2dc4efc46c9e4227f01974f0cda4fae8eb1afae0"
+    },
+    {
+      "path": "tests/integration/test_cli_identity.py",
+      "size_bytes": 1435,
+      "sha256": "b8e7469f60a600cb0a3073a2c750e5c507876f9a63b62654a22fb786bf0c0204"
+    },
+    {
+      "path": "tests/integration/test_context.py",
+      "size_bytes": 447,
+      "sha256": "05a5e6e82452519e927f3ed054dbed41ea4d4d39679c7d0e552bb0b1409a9f78"
+    },
+    {
+      "path": "tests/integration/test_registry.py",
+      "size_bytes": 931,
+      "sha256": "ff4f2b3d01be88ea84a52936e2255c31e9afa36ebbae2b750fe8802391445139"
+    },
+    {
+      "path": "tests/integration/test_seed_recipe_semantics.py",
+      "size_bytes": 4437,
+      "sha256": "81406f1cb06c0f0098212312607cfacd8b0dddda2e2497ed57664e78c8faaf52"
+    },
+    {
+      "path": "tests/security/test_stale_plan.py",
+      "size_bytes": 744,
+      "sha256": "24fd20093bbea8c29d6039db5afee3be125ad86621dc6492422ed6c1baa1448c"
+    },
+    {
+      "path": "tests/unit/test_brand_assets.py",
+      "size_bytes": 930,
+      "sha256": "e137bc5c6cccb5882d59efc4f28474b04070611a985e413d1fdb0346eb8ed8fe"
+    },
+    {
+      "path": "tests/unit/test_fusion.py",
+      "size_bytes": 213,
+      "sha256": "b927a440220dd151b48c873fb1199e19a6cfd3ece7f4f5dfe5125e4e1e0d2ec7"
+    },
+    {
+      "path": "tests/unit/test_identity.py",
+      "size_bytes": 2144,
+      "sha256": "5a91cda0610af6f821d7f3c5303723fa53710f7b6cf50b909c9372c6deebaaec"
+    },
+    {
+      "path": "tests/unit/test_models.py",
+      "size_bytes": 734,
+      "sha256": "59728a688d22a9268c07825837d9c8525bd7ac74f93b2533f60af7f3f5a27afd"
+    },
+    {
+      "path": "tests/unit/test_parameters.py",
+      "size_bytes": 766,
+      "sha256": "ba7cd37ec82d0ed230236559df1ed1689fdac6d6e3ce8dacde46708f2563092b"
+    },
+    {
+      "path": "tests/unit/test_paths.py",
+      "size_bytes": 447,
+      "sha256": "d4414dfa90a0933efe495b050e559267d48f26b1d652c28e34dd7ef9d88e80da"
+    },
+    {
+      "path": "tests/unit/test_registry_compiler_validation.py",
+      "size_bytes": 1051,
+      "sha256": "5f2f8848d470bee22ce26f3704cffad18461ff5776f8f3df36fd6d0fbf835f9c"
+    }
+  ]
+}

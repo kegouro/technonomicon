@@ -1,0 +1,350 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "blueprint_version": "1.0.0",
+  "date": "2026-07-23",
+  "project": "KegOSLabAI",
+  "canonical_document": "KegOSLabAI_PLAN_MAESTRO.md",
+  "hardware": {
+    "host": {
+      "device": "Lenovo Yoga 7 2-in-1 14AHP9",
+      "cpu": "AMD Ryzen 7 8840HS",
+      "gpu": "Radeon 780M iGPU",
+      "ram_gb": 16,
+      "storage_gb": 1000,
+      "os": "Arch Linux / KegOS"
+    },
+    "client": {
+      "device": "MacBook Air M2",
+      "runs_local_models": false,
+      "roles": [
+        "ssh_client",
+        "terminal_client",
+        "browser_client"
+      ]
+    }
+  },
+  "principles": [
+    "evidence_before_eloquence",
+    "no_success_without_verification",
+    "append_only_git_history",
+    "autonomy_only_for_reversible_actions",
+    "models_are_replaceable",
+    "tools_over_model_confidence",
+    "product_and_research_are_separate"
+  ],
+  "priorities": [
+    "scientific_programming",
+    "physics_and_mathematics",
+    "scientific_rag",
+    "inference_research",
+    "defensive_cybersecurity"
+  ],
+  "modes": {
+    "chat": {
+      "tools_default": false,
+      "internet_default": false,
+      "write_access": false,
+      "agents": false
+    },
+    "harness": {
+      "tools_default": true,
+      "sandbox_required": true,
+      "internet": "mediated_read_only",
+      "write_scope": "job_workspace_only",
+      "local_commits": true,
+      "publish": false
+    },
+    "overnight": {
+      "quality_over_speed": true,
+      "slow_oracle_allowed": true,
+      "checkpoint_required": true,
+      "resume_required": true,
+      "judge_required": true
+    }
+  },
+  "core_contracts": [
+    "TaskSpec",
+    "ToolProtocol",
+    "DocumentIR",
+    "EvidenceBundle",
+    "ClaimLedger",
+    "JobState",
+    "ModelSpec",
+    "ExperimentSpec"
+  ],
+  "roles": [
+    "router",
+    "worker_fast",
+    "reasoner",
+    "coder",
+    "vision_ocr",
+    "critic",
+    "judge",
+    "slow_oracle"
+  ],
+  "security": {
+    "agent_user": "kegos-agent",
+    "host_write_access": false,
+    "credentials_available": false,
+    "network_default": "off",
+    "network_via_gateway": true,
+    "repository_mount": "read_only",
+    "workspace": "ephemeral_or_job_persistent",
+    "history_policy": "append_only",
+    "forbidden_git_operations": [
+      "push",
+      "force_push",
+      "reset_hard",
+      "rebase",
+      "commit_amend",
+      "filter_branch",
+      "filter_repo",
+      "reflog_delete",
+      "reflog_expire",
+      "direct_git_metadata_write",
+      "branch_delete"
+    ],
+    "layers": [
+      "separate_identity",
+      "namespaces",
+      "restricted_mounts",
+      "no_new_privileges",
+      "cgroups",
+      "tool_broker",
+      "semantic_command_policy",
+      "append_only_audit"
+    ]
+  },
+  "model_registry_seed": {
+    "router": {
+      "class": "1B-4B structured-output SLM",
+      "status": "benchmark_required"
+    },
+    "reasoner": {
+      "candidates": [
+        "Ministral-3-8B-Reasoning-2512",
+        "Qwen dense 8B-10B generation compatible with llama.cpp"
+      ],
+      "status": "champion_challenger"
+    },
+    "coder_fim": {
+      "candidate": "Qwen2.5-Coder-1.5B-or-3B",
+      "status": "baseline"
+    },
+    "ocr_primary": {
+      "candidate": "PaddleOCR-VL-1.6",
+      "status": "candidate"
+    },
+    "critic": {
+      "class": "recent Granite 3B-8B or benchmark winner",
+      "status": "benchmark_required"
+    },
+    "slow_oracle": {
+      "class": "largest useful GGUF or streamed model within thermal/disk constraints",
+      "status": "research_only_until_proven"
+    }
+  },
+  "job_schema": {
+    "required": [
+      "id",
+      "title",
+      "mode",
+      "task",
+      "workflow",
+      "budgets",
+      "permissions",
+      "quality",
+      "deliverables"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "mode": {
+        "enum": [
+          "interactive",
+          "background",
+          "overnight_quality",
+          "benchmark",
+          "thermal_experiment"
+        ]
+      },
+      "task": {
+        "type": "string"
+      },
+      "workflow": {
+        "type": "string"
+      },
+      "inputs": {
+        "type": "array"
+      },
+      "depends_on": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "budgets": {
+        "type": "object",
+        "properties": {
+          "wall_time_hours": {
+            "type": "number",
+            "minimum": 0
+          },
+          "tokens_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "oracle_calls": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_repairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "disk_mb": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "permissions": {
+        "type": "object",
+        "properties": {
+          "internet": {
+            "enum": [
+              "off",
+              "allowlisted_read_only",
+              "broad_read_only"
+            ]
+          },
+          "write_workspace": {
+            "type": "boolean"
+          },
+          "create_commits": {
+            "type": "boolean"
+          },
+          "publish": {
+            "const": false
+          },
+          "host_changes": {
+            "const": false
+          }
+        }
+      },
+      "quality": {
+        "type": "object",
+        "properties": {
+          "require_tests": {
+            "type": "boolean"
+          },
+          "require_critic": {
+            "type": "boolean"
+          },
+          "require_judge": {
+            "type": "boolean"
+          },
+          "require_final_oracle": {
+            "type": "boolean"
+          }
+        }
+      },
+      "stop_conditions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "deliverables": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "overnight_example": {
+    "queue_version": "1.0",
+    "jobs": [
+      {
+        "id": "overnight-spmkit-001",
+        "title": "Audit SPMKit map pipeline",
+        "mode": "overnight_quality",
+        "task": "Map the data flow, identify defects, create regression tests, implement only reversible changes, and produce a morning report.",
+        "inputs": [
+          {
+            "type": "git_repository",
+            "path": "/srv/repos/spmkit",
+            "mount": "read_only"
+          }
+        ],
+        "workflow": "code_audit_and_tests",
+        "priority": 60,
+        "depends_on": [],
+        "budgets": {
+          "wall_time_hours": 12,
+          "tokens_total": 180000,
+          "oracle_calls": 3,
+          "max_repairs": 4,
+          "disk_mb": 4096
+        },
+        "permissions": {
+          "internet": "allowlisted_read_only",
+          "write_workspace": true,
+          "create_commits": true,
+          "publish": false,
+          "host_changes": false
+        },
+        "quality": {
+          "require_tests": true,
+          "require_critic": true,
+          "require_judge": true,
+          "require_final_oracle": true
+        },
+        "stop_conditions": [
+          "irreversible_action_required",
+          "credentials_required",
+          "same_failure_repeated_3_times",
+          "disk_budget_exceeded"
+        ],
+        "deliverables": [
+          "report.md",
+          "commits",
+          "test_results.json",
+          "morning_summary.md"
+        ]
+      }
+    ]
+  },
+  "phases": [
+    "baseline_and_telemetry",
+    "cli_and_model_manager",
+    "security_and_sandbox",
+    "minimal_harness",
+    "coding_agent",
+    "text_rag",
+    "ocr_and_equations",
+    "autocompact",
+    "overnight",
+    "dashboard",
+    "lora_training",
+    "inference_research_lab"
+  ],
+  "mvp_exit_criteria": [
+    "stable_local_chat",
+    "sandboxed_repository_task",
+    "independent_git_worktree",
+    "structured_plan",
+    "file_edits_in_workspace",
+    "tests_executed",
+    "append_only_local_commits",
+    "irreversible_actions_blocked",
+    "verifiable_report",
+    "resume_after_failure",
+    "modern_cli_with_metrics"
+  ]
+}

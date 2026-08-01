@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">Pharos Technikon wordmark</title>
+  <desc id="desc">Pharos Technikon wordmark with the procedural beacon symbol and project tagline.</desc>
+  <rect width="1280" height="360" rx="24" fill="#0B0D0F"/>
+  <g transform="translate(58 52) scale(.98)">
+    <path d="M38 242H122" stroke="#252B31" stroke-width="8"/>
+    <path d="M54 242V88L80 52L106 88V242" fill="none" stroke="#E7E1D5" stroke-width="8"/>
+    <path d="M46 88H114" stroke="#F5A72C" stroke-width="8"/>
+    <path d="M62 118H98M62 148H98M62 178H98M62 208H98" stroke="#F5A72C" stroke-width="8"/>
+    <path d="M106 100L224 128L106 156Z" fill="#F5A72C" fill-opacity=".20"/>
+    <path d="M114 128H220" stroke="#F5A72C" stroke-width="4"/>
+    <path d="M202 116L222 128L202 140" fill="none" stroke="#FF7A3C" stroke-width="6"/>
+  </g>
+  <text x="330" y="104" fill="#9CA3AA" font-family="IBM Plex Mono, JetBrains Mono, monospace" font-size="30" letter-spacing="12">PHAROS PROJECT</text>
+  <text x="324" y="214" fill="#E7E1D5" font-family="Space Grotesk, IBM Plex Sans, sans-serif" font-size="104" font-weight="650" letter-spacing="5">TECHNIKON</text>
+  <path d="M330 244H1160" stroke="#252B31" stroke-width="2"/>
+  <text x="330" y="292" fill="#F5A72C" font-family="IBM Plex Mono, JetBrains Mono, monospace" font-size="25" letter-spacing="1.5">EXECUTABLE KNOWLEDGE FOR BOUNDED INTELLIGENCE.</text>
+</svg>

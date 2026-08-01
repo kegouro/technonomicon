@@ -1,0 +1,131 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "search",
+        "inspect",
+        "plan",
+        "apply",
+        "validate",
+        "propose_candidate"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "recipe_hint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recipe Hint"
+    },
+    "purpose": {
+      "minLength": 1,
+      "title": "Purpose",
+      "type": "string"
+    },
+    "language": {
+      "default": "python",
+      "title": "Language",
+      "type": "string"
+    },
+    "target_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Path"
+    },
+    "target_symbol": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Symbol"
+    },
+    "repository_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repository Id"
+    },
+    "required_behavior": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Behavior",
+      "type": "array"
+    },
+    "forbidden_behavior": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Forbidden Behavior",
+      "type": "array"
+    },
+    "user_parameters": {
+      "additionalProperties": true,
+      "title": "User Parameters",
+      "type": "object"
+    },
+    "mutation_allowed": {
+      "default": false,
+      "title": "Mutation Allowed",
+      "type": "boolean"
+    },
+    "network_allowed": {
+      "default": false,
+      "title": "Network Allowed",
+      "type": "boolean"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    }
+  },
+  "required": [
+    "request_id",
+    "action",
+    "purpose"
+  ],
+  "title": "IntentSpec",
+  "type": "object"
+}

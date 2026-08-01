@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "EvidenceItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "exact": {
+          "title": "Exact",
+          "type": "boolean"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "integer"
+        },
+        "estimated_tokens": {
+          "title": "Estimated Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "content",
+        "source",
+        "exact",
+        "priority",
+        "estimated_tokens"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "HydrationLevel": {
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "title": "HydrationLevel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "recipe_id": {
+      "title": "Recipe Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "levels": {
+      "items": {
+        "$ref": "#/$defs/HydrationLevel"
+      },
+      "title": "Levels",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceItem"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "omitted": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Omitted",
+      "type": "array"
+    },
+    "estimated_tokens": {
+      "title": "Estimated Tokens",
+      "type": "integer"
+    },
+    "registry_hash": {
+      "title": "Registry Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "recipe_id",
+    "version",
+    "levels",
+    "evidence",
+    "omitted",
+    "estimated_tokens",
+    "registry_hash"
+  ],
+  "title": "RecipeContextBundle",
+  "type": "object"
+}

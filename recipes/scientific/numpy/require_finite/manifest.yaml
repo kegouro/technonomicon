@@ -1,0 +1,87 @@
+schema_version: '1.0'
+id: numpy.require_finite
+version: 1.0.0
+status: UNIT_VERIFIED
+title: Reject non-finite NumPy values
+purpose: Validate that an array contains only finite values before numerical processing.
+description: Creates a small validation helper with an explicit error label.
+language: python
+domain:
+- scientific-computing
+- numpy
+- validation
+aliases:
+- check_finite
+- validate_finite
+- reject_nan_inf
+intents:
+- reject arrays containing NaN or infinity
+- require finite numerical values
+keywords:
+- numpy
+- finite
+- nan
+- infinity
+- validation
+parameters:
+- name: function_name
+  kind: identifier
+  description: Generated function name.
+  required: true
+- name: label
+  kind: literal_string
+  description: Human-readable value label.
+  required: false
+  default: values
+compatibility:
+  languages:
+  - python
+  python: '>=3.11'
+  dependencies: {}
+  operating_systems: []
+  repositories: []
+  forbidden_repositories: []
+contract:
+  preconditions: []
+  postconditions:
+  - returns a NumPy view or array when all values are finite
+  invariants: []
+  side_effects: []
+  exceptions:
+  - ValueError when any value is NaN or infinite
+  mutation_policy: none
+  numerical_notes: []
+  complexity_notes:
+  - linear scan
+verification:
+  parse_required: true
+  formatter: null
+  linters: []
+  typecheckers: []
+  focused_tests:
+  - seed recipe render and application tests
+  repository_tests: []
+  custom_validators: []
+provenance:
+  source_type: human_authored
+  source_uri: null
+  source_commit: null
+  source_symbol: null
+  author: Pharos Technikon
+  license: LicenseRef-TBD
+  created_at: '2026-08-01'
+  reviewed_by: []
+application:
+  operation: insert_module_members
+  required_imports:
+  - import numpy as np
+  primary_symbol_parameter: function_name
+relationships: []
+payload_path: template.py.tpl
+card_path: card.md
+contract_path: contract.md
+examples_path: examples.md
+payload_sha256: AUTO
+manifest_sha256: AUTO
+trust_level: UNIT_VERIFIED
+risk_level: LOW

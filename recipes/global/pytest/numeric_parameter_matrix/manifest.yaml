@@ -1,0 +1,87 @@
+schema_version: '1.0'
+id: pytest.numeric_parameter_matrix
+version: 1.0.0
+status: SYNTAX_VERIFIED
+title: Create a numeric pytest parameter matrix
+purpose: Define explicit numerical cases without hiding expected values in generated
+  loops.
+description: Creates a simple pytest parameter table and test skeleton for one scalar
+  function.
+language: python
+domain:
+- python
+- pytest
+- scientific-testing
+aliases:
+- numeric_parametrize
+- pytest_numeric_cases
+- parameter_matrix
+intents:
+- create parametrized numerical tests
+- test numeric cases with pytest
+keywords:
+- pytest
+- parametrize
+- numeric
+- expected
+parameters:
+- name: test_name
+  kind: identifier
+  description: Generated test function name.
+  required: true
+- name: target_symbol
+  kind: existing_symbol_reference
+  description: Function under test.
+  required: true
+compatibility:
+  languages:
+  - python
+  python: '>=3.11'
+  dependencies: {}
+  operating_systems: []
+  repositories: []
+  forbidden_repositories: []
+contract:
+  preconditions:
+  - target_symbol is available in module scope
+  postconditions:
+  - test has explicit input and expected columns
+  invariants: []
+  side_effects: []
+  exceptions: []
+  mutation_policy: none
+  numerical_notes:
+  - replace placeholder cases before trusting the test
+  complexity_notes: []
+verification:
+  parse_required: true
+  formatter: null
+  linters: []
+  typecheckers: []
+  focused_tests:
+  - seed recipe syntax and application tests
+  repository_tests: []
+  custom_validators: []
+provenance:
+  source_type: human_authored
+  source_uri: null
+  source_commit: null
+  source_symbol: null
+  author: Pharos Technikon
+  license: LicenseRef-TBD
+  created_at: '2026-08-01'
+  reviewed_by: []
+application:
+  operation: insert_module_members
+  required_imports:
+  - import pytest
+  primary_symbol_parameter: test_name
+relationships: []
+payload_path: template.py.tpl
+card_path: card.md
+contract_path: contract.md
+examples_path: examples.md
+payload_sha256: AUTO
+manifest_sha256: AUTO
+trust_level: SYNTAX_VERIFIED
+risk_level: LOW

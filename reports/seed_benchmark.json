@@ -1,0 +1,77 @@
+{
+  "status": "SEED_ONLY_NOT_FROZEN",
+  "claims_allowed": false,
+  "recipe_count": 8,
+  "registry_hash": "fa601acc6a5339b2885c9f173a0ae637c38c5cf2e6c2f29bf04ef17ca3b9474d",
+  "case_count": 5,
+  "recall_at_1": 1.0,
+  "recall_at_3": 1.0,
+  "mrr": 1.0,
+  "latency_ms_mean": 1.1824019999949087,
+  "results": [
+    {
+      "id": "exact-001",
+      "query": "numpy.normalize_axis",
+      "expected_recipe": "numpy.normalize_axis",
+      "category": "exact_lookup",
+      "retrieved": [
+        "numpy.normalize_axis"
+      ],
+      "rank": 1,
+      "latency_ms": 0.5696960001841944
+    },
+    {
+      "id": "alias-001",
+      "query": "normalize_rows",
+      "expected_recipe": "numpy.normalize_axis",
+      "category": "alias_resolution",
+      "retrieved": [
+        "numpy.normalize_axis"
+      ],
+      "rank": 1,
+      "latency_ms": 0.43159100005141227
+    },
+    {
+      "id": "semantic-001",
+      "query": "divide arrays but keep a defined result where denominator is zero",
+      "expected_recipe": "numpy.safe_divide",
+      "category": "natural_language",
+      "retrieved": [
+        "numpy.safe_divide",
+        "numpy.normalize_axis",
+        "numpy.require_finite",
+        "numpy.validate_numeric_array",
+        "pydantic.strict_model"
+      ],
+      "rank": 1,
+      "latency_ms": 1.6906609998841304
+    },
+    {
+      "id": "distractor-001",
+      "query": "reject arrays containing NaN or infinity",
+      "expected_recipe": "numpy.require_finite",
+      "category": "distractor_resistance",
+      "retrieved": [
+        "numpy.require_finite",
+        "numpy.safe_divide",
+        "numpy.normalize_axis",
+        "pydantic.strict_model",
+        "numpy.validate_numeric_array"
+      ],
+      "rank": 1,
+      "latency_ms": 1.5683490000810707
+    },
+    {
+      "id": "infra-001",
+      "query": "append one structured event as JSON lines",
+      "expected_recipe": "python.append_jsonl_event",
+      "category": "agent_infrastructure",
+      "retrieved": [
+        "python.append_jsonl_event",
+        "pytest.numeric_parameter_matrix"
+      ],
+      "rank": 1,
+      "latency_ms": 1.6517129997737356
+    }
+  ]
+}

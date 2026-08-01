@@ -1,0 +1,161 @@
+{
+  "contract_version": "1.0.0",
+  "project": "Pharos Procedural Memory",
+  "derived_from": [
+    "KegOSLabAI_PLAN_MAESTRO.md",
+    "KegOSLabAI_BLUEPRINT.json"
+  ],
+  "change_policy": {
+    "rule": "Any semantic change requires owner review, a major contract version, an ADR, migration notes, and tests.",
+    "owner": "José Labarca Baeza"
+  },
+  "contracts": [
+    {
+      "id": "PPM-C001",
+      "name": "evidence_before_eloquence",
+      "statement": "Every material success claim must point to source evidence or a recorded tool result.",
+      "enforcement": [
+        "VerificationReport",
+        "event log",
+        "test output"
+      ]
+    },
+    {
+      "id": "PPM-C002",
+      "name": "no_success_without_verification",
+      "statement": "Generated or applied code is never labelled verified unless the configured mechanical gates pass.",
+      "enforcement": [
+        "verification state machine",
+        "no implicit pass"
+      ]
+    },
+    {
+      "id": "PPM-C003",
+      "name": "append_only_history",
+      "statement": "Agents may create new local commits but may not rewrite, destroy or publish history.",
+      "enforcement": [
+        "agent policy",
+        "forbidden command set"
+      ]
+    },
+    {
+      "id": "PPM-C004",
+      "name": "reversible_autonomy",
+      "statement": "Autonomous writes are permitted only inside an explicit workspace and must support rollback.",
+      "enforcement": [
+        "workspace boundary",
+        "target hash",
+        "transaction"
+      ]
+    },
+    {
+      "id": "PPM-C005",
+      "name": "models_are_replaceable",
+      "statement": "No core contract may depend on a specific model, vendor or inference server.",
+      "enforcement": [
+        "protocol interfaces",
+        "NoModel path"
+      ]
+    },
+    {
+      "id": "PPM-C006",
+      "name": "deterministic_first",
+      "statement": "Exact lookup, validation, hashing, path safety, parsing and test evaluation must not be delegated to an LLM.",
+      "enforcement": [
+        "resolver ordering",
+        "typed validators"
+      ]
+    },
+    {
+      "id": "PPM-C007",
+      "name": "filesystem_source_of_truth",
+      "statement": "Versioned recipe packages are canonical; databases and embeddings are rebuildable indexes.",
+      "enforcement": [
+        "registry compiler",
+        "rebuild tests"
+      ]
+    },
+    {
+      "id": "PPM-C008",
+      "name": "typed_placeholders_only",
+      "statement": "Recipe parameters must belong to an allowlisted semantic type and cannot inject arbitrary statements or blocks.",
+      "enforcement": [
+        "ParameterKind",
+        "renderer"
+      ]
+    },
+    {
+      "id": "PPM-C009",
+      "name": "progressive_hydration",
+      "statement": "Agents receive compact cards first and executable payloads only after selection or explicit inspection.",
+      "enforcement": [
+        "L0-L3 context compiler"
+      ]
+    },
+    {
+      "id": "PPM-C010",
+      "name": "fail_closed",
+      "statement": "Ambiguity, incompatibility, missing parameters or failed gates produce explicit non-success states.",
+      "enforcement": [
+        "ResolutionStatus",
+        "ApplyStatus"
+      ]
+    },
+    {
+      "id": "PPM-C011",
+      "name": "no_autonomous_promotion",
+      "statement": "Observed success may create a candidate but cannot promote a recipe to production without review and required evidence.",
+      "enforcement": [
+        "lifecycle state transitions"
+      ]
+    },
+    {
+      "id": "PPM-C012",
+      "name": "network_off_by_default",
+      "statement": "Core operation, registry compilation and recipe application require no network access.",
+      "enforcement": [
+        "no network dependencies in core"
+      ]
+    },
+    {
+      "id": "PPM-C013",
+      "name": "product_research_separation",
+      "statement": "Experimental retrieval and learned policies remain optional challengers until frozen benchmarks justify adoption.",
+      "enforcement": [
+        "adapters",
+        "benchmark gates"
+      ]
+    },
+    {
+      "id": "PPM-C014",
+      "name": "provenance_is_required",
+      "statement": "Every recipe version records origin, author, license state and content hashes.",
+      "enforcement": [
+        "ProvenanceSpec",
+        "compiler"
+      ]
+    },
+    {
+      "id": "PPM-C015",
+      "name": "repository_context_precedes_write",
+      "statement": "An application plan must bind to repository/workspace context and the pre-write target hash.",
+      "enforcement": [
+        "ApplicationPlan",
+        "transaction preconditions"
+      ]
+    }
+  ],
+  "forbidden_git_operations": [
+    "push",
+    "force_push",
+    "reset_hard",
+    "rebase",
+    "commit_amend",
+    "filter_branch",
+    "filter_repo",
+    "reflog_delete",
+    "reflog_expire",
+    "direct_git_metadata_write",
+    "branch_delete"
+  ]
+}

@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m ruff check src tests scripts
+      - run: python -m mypy src/pharos_technikon
+      - run: python scripts/validate_brand.py
+      - run: python -m pytest
+      - run: python scripts/export_schemas.py
+      - run: git diff --exit-code -- schemas
+      - run: python scripts/run_seed_benchmark.py
+      - run: python -c "import json; assert json.load(open('reports/seed_benchmark.json'))['claims_allowed'] is False"

@@ -1,0 +1,5 @@
+{"id":"exact-001","query":"numpy.normalize_axis","expected_recipe":"numpy.normalize_axis","category":"exact_lookup"}
+{"id":"alias-001","query":"normalize_rows","expected_recipe":"numpy.normalize_axis","category":"alias_resolution"}
+{"id":"semantic-001","query":"divide arrays but keep a defined result where denominator is zero","expected_recipe":"numpy.safe_divide","category":"natural_language"}
+{"id":"distractor-001","query":"reject arrays containing NaN or infinity","expected_recipe":"numpy.require_finite","category":"distractor_resistance"}
+{"id":"infra-001","query":"append one structured event as JSON lines","expected_recipe":"python.append_jsonl_event","category":"agent_infrastructure"}

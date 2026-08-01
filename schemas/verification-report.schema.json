@@ -1,0 +1,121 @@
+{
+  "$defs": {
+    "ApplyStatus": {
+      "enum": [
+        "DRY_RUN",
+        "VERIFIED",
+        "NO_CHANGE",
+        "VALIDATION_FAILED",
+        "TEST_FAILED",
+        "BLOCKED",
+        "ROLLED_BACK"
+      ],
+      "title": "ApplyStatus",
+      "type": "string"
+    },
+    "VerificationRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "duration_ms": {
+          "minimum": 0.0,
+          "title": "Duration Ms",
+          "type": "number"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        }
+      },
+      "required": [
+        "stage",
+        "status",
+        "duration_ms"
+      ],
+      "title": "VerificationRecord",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "enum": [
+        "pass",
+        "fail",
+        "skip",
+        "blocked"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "$ref": "#/$defs/ApplyStatus"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/VerificationRecord"
+      },
+      "title": "Records",
+      "type": "array"
+    },
+    "target_path": {
+      "title": "Target Path",
+      "type": "string"
+    },
+    "changed": {
+      "title": "Changed",
+      "type": "boolean"
+    },
+    "diff": {
+      "title": "Diff",
+      "type": "string"
+    },
+    "target_sha256_after": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Sha256 After"
+    }
+  },
+  "required": [
+    "status",
+    "records",
+    "target_path",
+    "changed",
+    "diff"
+  ],
+  "title": "VerificationReport",
+  "type": "object"
+}

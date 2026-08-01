@@ -1,0 +1,665 @@
+{
+  "$defs": {
+    "ApplicationSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "default": "insert_module_members",
+          "enum": [
+            "insert_module_members",
+            "create_file"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "required_imports": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Imports",
+          "type": "array"
+        },
+        "primary_symbol_parameter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Primary Symbol Parameter"
+        }
+      },
+      "title": "ApplicationSpec",
+      "type": "object"
+    },
+    "CompatibilitySpec": {
+      "additionalProperties": false,
+      "properties": {
+        "languages": {
+          "default": [
+            "python"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "title": "Languages",
+          "type": "array"
+        },
+        "python": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Python"
+        },
+        "dependencies": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "object"
+        },
+        "operating_systems": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Operating Systems",
+          "type": "array"
+        },
+        "repositories": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Repositories",
+          "type": "array"
+        },
+        "forbidden_repositories": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbidden Repositories",
+          "type": "array"
+        }
+      },
+      "title": "CompatibilitySpec",
+      "type": "object"
+    },
+    "ContractSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "preconditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Preconditions",
+          "type": "array"
+        },
+        "postconditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Postconditions",
+          "type": "array"
+        },
+        "invariants": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Invariants",
+          "type": "array"
+        },
+        "side_effects": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Side Effects",
+          "type": "array"
+        },
+        "exceptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exceptions",
+          "type": "array"
+        },
+        "mutation_policy": {
+          "default": "none",
+          "enum": [
+            "none",
+            "explicit",
+            "unknown"
+          ],
+          "title": "Mutation Policy",
+          "type": "string"
+        },
+        "numerical_notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Numerical Notes",
+          "type": "array"
+        },
+        "complexity_notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Complexity Notes",
+          "type": "array"
+        }
+      },
+      "title": "ContractSpec",
+      "type": "object"
+    },
+    "ParameterKind": {
+      "enum": [
+        "identifier",
+        "dotted_name",
+        "integer",
+        "non_negative_integer",
+        "positive_integer",
+        "float",
+        "non_negative_float",
+        "boolean",
+        "enum",
+        "literal_string",
+        "literal_number",
+        "path_relative",
+        "python_type_expression",
+        "existing_symbol_reference",
+        "import_path",
+        "axis",
+        "shape_expression",
+        "exception_type"
+      ],
+      "title": "ParameterKind",
+      "type": "string"
+    },
+    "ProvenanceSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "source_type": {
+          "enum": [
+            "human_authored",
+            "repository_extracted",
+            "agent_generated",
+            "imported"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "source_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Uri"
+        },
+        "source_commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Commit"
+        },
+        "source_symbol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Symbol"
+        },
+        "author": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Author"
+        },
+        "license": {
+          "minLength": 1,
+          "title": "License",
+          "type": "string"
+        },
+        "created_at": {
+          "minLength": 1,
+          "title": "Created At",
+          "type": "string"
+        },
+        "reviewed_by": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reviewed By",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source_type",
+        "license",
+        "created_at"
+      ],
+      "title": "ProvenanceSpec",
+      "type": "object"
+    },
+    "RecipeParameter": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ParameterKind"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "default": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default"
+        },
+        "enum_values": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Enum Values",
+          "type": "array"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        },
+        "infer_from_repository": {
+          "default": false,
+          "title": "Infer From Repository",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "description"
+      ],
+      "title": "RecipeParameter",
+      "type": "object"
+    },
+    "RecipeRelationship": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "enum": [
+            "depends_on",
+            "composes_with",
+            "conflicts_with",
+            "supersedes",
+            "specializes",
+            "alternative_to",
+            "tested_with"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "target_recipe_id": {
+          "title": "Target Recipe Id",
+          "type": "string"
+        },
+        "constraint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Constraint"
+        }
+      },
+      "required": [
+        "relation",
+        "target_recipe_id"
+      ],
+      "title": "RecipeRelationship",
+      "type": "object"
+    },
+    "RecipeStatus": {
+      "enum": [
+        "DRAFT",
+        "CANDIDATE",
+        "SYNTAX_VERIFIED",
+        "UNIT_VERIFIED",
+        "REPOSITORY_VERIFIED",
+        "PRODUCTION",
+        "DEPRECATED",
+        "QUARANTINED",
+        "REJECTED"
+      ],
+      "title": "RecipeStatus",
+      "type": "string"
+    },
+    "RiskLevel": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    },
+    "TrustLevel": {
+      "enum": [
+        "UNVERIFIED",
+        "SYNTAX_VERIFIED",
+        "UNIT_VERIFIED",
+        "REPOSITORY_VERIFIED",
+        "PRODUCTION"
+      ],
+      "title": "TrustLevel",
+      "type": "string"
+    },
+    "VerificationSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "parse_required": {
+          "default": true,
+          "title": "Parse Required",
+          "type": "boolean"
+        },
+        "formatter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Formatter"
+        },
+        "linters": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Linters",
+          "type": "array"
+        },
+        "typecheckers": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Typecheckers",
+          "type": "array"
+        },
+        "focused_tests": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Focused Tests",
+          "type": "array"
+        },
+        "repository_tests": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Repository Tests",
+          "type": "array"
+        },
+        "custom_validators": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Custom Validators",
+          "type": "array"
+        }
+      },
+      "title": "VerificationSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[a-z][a-z0-9_.-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:[a-zA-Z0-9.-]+)?$",
+      "title": "Version",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/RecipeStatus"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "purpose": {
+      "minLength": 1,
+      "title": "Purpose",
+      "type": "string"
+    },
+    "description": {
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "language": {
+      "title": "Language",
+      "type": "string"
+    },
+    "domain": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Domain",
+      "type": "array"
+    },
+    "aliases": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+    },
+    "intents": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Intents",
+      "type": "array"
+    },
+    "keywords": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Keywords",
+      "type": "array"
+    },
+    "parameters": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecipeParameter"
+      },
+      "title": "Parameters",
+      "type": "array"
+    },
+    "compatibility": {
+      "$ref": "#/$defs/CompatibilitySpec"
+    },
+    "contract": {
+      "$ref": "#/$defs/ContractSpec"
+    },
+    "verification": {
+      "$ref": "#/$defs/VerificationSpec"
+    },
+    "provenance": {
+      "$ref": "#/$defs/ProvenanceSpec"
+    },
+    "application": {
+      "$ref": "#/$defs/ApplicationSpec"
+    },
+    "relationships": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecipeRelationship"
+      },
+      "title": "Relationships",
+      "type": "array"
+    },
+    "payload_path": {
+      "title": "Payload Path",
+      "type": "string"
+    },
+    "card_path": {
+      "default": "card.md",
+      "title": "Card Path",
+      "type": "string"
+    },
+    "contract_path": {
+      "default": "contract.md",
+      "title": "Contract Path",
+      "type": "string"
+    },
+    "examples_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": "examples.md",
+      "title": "Examples Path"
+    },
+    "payload_sha256": {
+      "default": "AUTO",
+      "title": "Payload Sha256",
+      "type": "string"
+    },
+    "manifest_sha256": {
+      "default": "AUTO",
+      "title": "Manifest Sha256",
+      "type": "string"
+    },
+    "trust_level": {
+      "$ref": "#/$defs/TrustLevel"
+    },
+    "risk_level": {
+      "$ref": "#/$defs/RiskLevel"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "status",
+    "title",
+    "purpose",
+    "description",
+    "language",
+    "compatibility",
+    "contract",
+    "verification",
+    "provenance",
+    "application",
+    "payload_path",
+    "trust_level",
+    "risk_level"
+  ],
+  "title": "RecipeManifest",
+  "type": "object"
+}

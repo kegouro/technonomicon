@@ -1,0 +1,19 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "plan_path": {
+      "title": "Plan Path",
+      "type": "string"
+    },
+    "dry_run": {
+      "default": true,
+      "title": "Dry Run",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "plan_path"
+  ],
+  "title": "RecipeApplyRequest",
+  "type": "object"
+}

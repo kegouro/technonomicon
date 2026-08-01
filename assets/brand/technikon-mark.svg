@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Pharos Technikon procedural beacon mark</title>
+  <desc id="desc">A four-layer amber archive tower emitting a precise procedural beam.</desc>
+  <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F5A72C" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FF7A3C" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M48 216H128" stroke="#252B31" stroke-width="8"/>
+    <path d="M64 216V72L88 40L112 72V216" stroke="#E7E1D5" stroke-width="8"/>
+    <path d="M56 72H120" stroke="#F5A72C" stroke-width="8"/>
+    <path d="M72 100H104M72 128H104M72 156H104M72 184H104" stroke="#F5A72C" stroke-width="8"/>
+    <path d="M112 84L220 112L112 140Z" fill="url(#beam)" stroke="none"/>
+    <path d="M120 112H218" stroke="#F5A72C" stroke-width="4"/>
+    <path d="M200 100L220 112L200 124" stroke="#FF7A3C" stroke-width="6"/>
+  </g>
+</svg>

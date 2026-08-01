@@ -1,0 +1,18 @@
+{
+  "binding_version": "1.0.0",
+  "canonical_project": "Pharos Technikon",
+  "canonical_repository": "pharos-technikon",
+  "canonical_distribution": "pharos-technikon",
+  "canonical_python_package": "pharos_technikon",
+  "canonical_cli": "technikon",
+  "historical_identity": "Pharos Procedural Memory",
+  "historical_contract_namespace": "PPM",
+  "immutable_contract_file": "immutable_contracts.json",
+  "immutable_contract_sha256": "8d015db9bf6e6c375b6ac4d761c8e78b47aa423ab8a2a45be016fc4a481dbed9",
+  "semantic_contract_change": false,
+  "notes": [
+    "PPM-Cxxx identifiers remain stable machine identifiers.",
+    "The identity migration does not alter contract statements or enforcement requirements.",
+    "A future contract namespace change requires the major-version process defined by the immutable contracts."
+  ]
+}

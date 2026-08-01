@@ -1,0 +1,37 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "recipe_id": {
+      "title": "Recipe Id",
+      "type": "string"
+    },
+    "levels": {
+      "default": [
+        "L0"
+      ],
+      "items": {
+        "enum": [
+          "L0",
+          "L1",
+          "L2",
+          "L3"
+        ],
+        "type": "string"
+      },
+      "title": "Levels",
+      "type": "array"
+    },
+    "token_budget": {
+      "default": 4096,
+      "maximum": 65536,
+      "minimum": 128,
+      "title": "Token Budget",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "recipe_id"
+  ],
+  "title": "RecipeInspectRequest",
+  "type": "object"
+}

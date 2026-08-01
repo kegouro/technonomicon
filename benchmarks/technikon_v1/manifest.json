@@ -1,0 +1,14 @@
+{
+  "benchmark_version": "0.1-seed",
+  "status": "NOT_FROZEN",
+  "claims_allowed": false,
+  "metrics": [
+    "Recall@1",
+    "Recall@3",
+    "MRR",
+    "constraint_violation_rate",
+    "latency_ms",
+    "peak_rss_mb",
+    "tokens"
+  ]
+}

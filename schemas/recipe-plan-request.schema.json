@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "recipe_id": {
+      "title": "Recipe Id",
+      "type": "string"
+    },
+    "workspace": {
+      "title": "Workspace",
+      "type": "string"
+    },
+    "target_path": {
+      "title": "Target Path",
+      "type": "string"
+    },
+    "parameters": {
+      "additionalProperties": true,
+      "title": "Parameters",
+      "type": "object"
+    }
+  },
+  "required": [
+    "recipe_id",
+    "workspace",
+    "target_path"
+  ],
+  "title": "RecipePlanRequest",
+  "type": "object"
+}
