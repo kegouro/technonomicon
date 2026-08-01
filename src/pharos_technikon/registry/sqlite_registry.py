@@ -1,16 +1,13 @@
 from __future__ import annotations
 
-import json
 import re
 import sqlite3
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
 
 from ..errors import RecipeNotFoundError, RegistryError
 from ..hashing import canonical_json_hash
 from ..models import CompiledRecipe, RecipeCard, RecipeManifest, SearchHit
-
-
 
 _SEMVER = re.compile(
     r"^(?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+)(?P<suffix>.*)$"
@@ -190,7 +187,8 @@ class SQLiteRegistry:
         ).fetchall()
         if not rows:
             return None
-        return max(rows, key=lambda row: _version_key(str(row["version"])))
+        res_row: sqlite3.Row = max(rows, key=lambda row: _version_key(str(row["version"])))
+        return res_row
 
     def get_manifest(self, recipe_id: str, version: str | None = None) -> RecipeManifest:
         with self.connect() as connection:

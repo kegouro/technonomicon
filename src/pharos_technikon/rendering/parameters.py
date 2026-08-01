@@ -5,7 +5,7 @@ import keyword
 import math
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from ..enums import ParameterKind
 from ..errors import MissingParameterError, UnsafeParameterError
@@ -25,18 +25,19 @@ class ParameterResolver:
         resolved: list[ResolvedParameter] = []
         missing: list[str] = []
         for parameter in manifest.parameters:
+            src_type: Literal["user", "recipe_default", "repository_inference", "resolver"]
             if parameter.name in supplied:
                 value = supplied[parameter.name]
-                source = "user"
+                src_type = "user"
             elif parameter.default is not None:
                 value = parameter.default
-                source = "recipe_default"
+                src_type = "recipe_default"
             elif parameter.required:
                 missing.append(parameter.name)
                 continue
             else:
                 value = None
-                source = "recipe_default"
+                src_type = "recipe_default"
             validated = self._validate(parameter.kind, value, parameter.enum_values)
             if isinstance(validated, (int, float)) and not isinstance(validated, bool):
                 if parameter.minimum is not None and validated < parameter.minimum:
@@ -47,7 +48,7 @@ class ParameterResolver:
                 ResolvedParameter(
                     name=parameter.name,
                     kind=parameter.kind,
-                    source=source,
+                    source=src_type,
                     value=validated,
                     validated=True,
                 )

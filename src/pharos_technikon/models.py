@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .enums import (
     ApplyStatus,
@@ -32,7 +32,7 @@ class RecipeParameter(FrozenModel):
     infer_from_repository: bool = False
 
     @model_validator(mode="after")
-    def validate_parameter(self) -> "RecipeParameter":
+    def validate_parameter(self) -> RecipeParameter:
         if self.kind is ParameterKind.ENUM and not self.enum_values:
             raise ValueError("enum parameters require enum_values")
         if self.minimum is not None and self.maximum is not None and self.minimum > self.maximum:
@@ -139,16 +139,18 @@ class RecipeManifest(FrozenModel):
     risk_level: RiskLevel
 
     @model_validator(mode="after")
-    def validate_uniqueness(self) -> "RecipeManifest":
+    def validate_uniqueness(self) -> RecipeManifest:
         names = [parameter.name for parameter in self.parameters]
         if len(names) != len(set(names)):
             raise ValueError("parameter names must be unique")
         aliases = [alias.casefold() for alias in self.aliases]
         if len(aliases) != len(set(aliases)):
             raise ValueError("aliases must be unique case-insensitively")
-        if self.application.primary_symbol_parameter:
-            if self.application.primary_symbol_parameter not in names:
-                raise ValueError("primary_symbol_parameter must reference a declared parameter")
+        if (
+            self.application.primary_symbol_parameter
+            and self.application.primary_symbol_parameter not in names
+        ):
+            raise ValueError("primary_symbol_parameter must reference a declared parameter")
         return self
 
 
@@ -265,6 +267,7 @@ class ApplicationPlan(FrozenModel):
     confidence: float = Field(ge=0.0, le=1.0)
     registry_hash: str
     target_file_sha256_before: str | None
+    profile_sha256: str | None = None
 
 
 class VerificationRecord(FrozenModel):

@@ -70,8 +70,11 @@ class PythonAstEditor:
             if line.strip() and line.strip() not in existing_imports
         ]
         for line in new_imports:
-            node = ast.parse(line).body
-            if len(node) != 1 or not isinstance(node[0], (ast.Import, ast.ImportFrom)):
+            parsed_stmt = ast.parse(line).body
+            if (
+                len(parsed_stmt) != 1
+                or not isinstance(parsed_stmt[0], (ast.Import, ast.ImportFrom))
+            ):
                 raise SymbolConflictError(f"required import is not an import statement: {line}")
 
         blocks: list[str] = []

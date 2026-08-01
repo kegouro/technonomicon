@@ -1,10 +1,52 @@
 from __future__ import annotations
 
+from packaging.specifiers import SpecifierSet
+from packaging.version import Version
+
 from ..enums import RecipeStatus, ResolutionStatus
-from ..models import SearchHit, SearchResponse
+from ..models import RecipeManifest, SearchHit, SearchResponse
 from ..registry.sqlite_registry import SQLiteRegistry
+from ..repository.models import RepositoryProfile
 
 _BLOCKED_STATES = {RecipeStatus.QUARANTINED, RecipeStatus.REJECTED}
+_STD_MODULES = {
+    "os",
+    "sys",
+    "json",
+    "math",
+    "ast",
+    "typing",
+    "pathlib",
+    "re",
+    "uuid",
+    "tempfile",
+    "difflib",
+    "configparser",
+    "contextlib",
+    "fnmatch",
+    "tomllib",
+    "collections",
+    "types",
+    "importlib",
+    "unittest",
+    "time",
+    "functools",
+    "itertools",
+    "dataclasses",
+    "logging",
+}
+
+
+def _is_python_compatible(recipe_spec: str | None, repo_spec: str | None) -> bool:
+    if not recipe_spec or not repo_spec:
+        return True
+    try:
+        r_spec = SpecifierSet(recipe_spec)
+        p_spec = SpecifierSet(repo_spec)
+        sample_versions = ("3.9", "3.10", "3.11", "3.12", "3.13", "3.14")
+        return any(Version(v) in r_spec and Version(v) in p_spec for v in sample_versions)
+    except Exception:
+        return True
 
 
 class RecipeResolver:
@@ -17,8 +59,11 @@ class RecipeResolver:
         *,
         language: str = "python",
         repository_id: str | None = None,
+        profile: RepositoryProfile | None = None,
         limit: int = 5,
     ) -> SearchResponse:
+        effective_repo_id = repository_id or (profile.repository_id if profile else None)
+
         exact = self.registry.exact_hit(query)
         candidates = (
             [exact]
@@ -31,7 +76,12 @@ class RecipeResolver:
             if hit is None:
                 continue
             manifest = self.registry.get_manifest(hit.recipe_id, hit.version)
-            compatible = self._compatible(manifest, language=language, repository_id=repository_id)
+            compatible = self._compatible(
+                manifest,
+                language=language,
+                repository_id=effective_repo_id,
+                profile=profile,
+            )
             if not compatible:
                 incompatible_count += 1
                 continue
@@ -55,13 +105,46 @@ class RecipeResolver:
         )
 
     @staticmethod
-    def _compatible(manifest, *, language: str, repository_id: str | None) -> bool:
+    def _compatible(
+        manifest: RecipeManifest,
+        *,
+        language: str,
+        repository_id: str | None,
+        profile: RepositoryProfile | None = None,
+    ) -> bool:
         if manifest.status in _BLOCKED_STATES:
             return False
         if language not in manifest.compatibility.languages:
             return False
         if repository_id and repository_id in manifest.compatibility.forbidden_repositories:
             return False
-        if manifest.compatibility.repositories:
-            return repository_id in manifest.compatibility.repositories
+        if (
+            manifest.compatibility.repositories
+            and repository_id not in manifest.compatibility.repositories
+        ):
+            return False
+
+        if profile:
+            # Python version compatibility check
+            if not _is_python_compatible(manifest.compatibility.python, profile.python_constraint):
+                return False
+
+            # Declared dependency check
+            declared_deps = {dep.name.lower() for dep in profile.dependencies}
+            for opt_group in profile.optional_dependency_groups.values():
+                declared_deps.update(d.lower() for d in opt_group)
+
+            req_deps = dict(manifest.compatibility.dependencies)
+            for imp in manifest.application.required_imports:
+                tokens = [t for t in imp.replace(",", " ").split() if t]
+                if len(tokens) >= 2 and tokens[0] in ("import", "from"):
+                    pkg = tokens[1].split(".")[0]
+                    if pkg not in _STD_MODULES and pkg not in req_deps:
+                        req_deps[pkg] = "any"
+
+            if req_deps and profile.dependency_files:
+                for req_dep in req_deps:
+                    if req_dep.lower() not in declared_deps:
+                        return False
+
         return True

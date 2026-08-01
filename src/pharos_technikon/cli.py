@@ -14,6 +14,7 @@ from .enums import HydrationLevel
 from .models import ApplicationPlan
 from .registry.compiler import RegistryCompiler
 from .registry.sqlite_registry import SQLiteRegistry
+from .repository.profiler import RepositoryProfiler
 from .retrieval.resolver import RecipeResolver
 
 
@@ -90,6 +91,16 @@ def build_parser(*, prog: str = "technikon") -> argparse.ArgumentParser:
     apply_parser.add_argument("plan_path")
     apply_parser.add_argument("--dry-run", action="store_true")
 
+    # repo subcommand group
+    repo_parser = sub.add_parser("repo", help="repository inspection tools")
+    repo_sub = repo_parser.add_subparsers(dest="repo_command", required=True)
+
+    repo_inspect_parser = repo_sub.add_parser(
+        "inspect", help="inspect repository and produce RepositoryProfile"
+    )
+    repo_inspect_parser.add_argument("path", help="path to repository root")
+    repo_inspect_parser.add_argument("--output", help="optional output JSON file")
+
     sub.add_parser("doctor", help="check local registry prerequisites")
     return parser
 
@@ -124,12 +135,12 @@ def _run(argv: list[str] | None, *, prog: str) -> int:
             return 0 if result.hits else 2
         if args.command == "inspect":
             levels = tuple(HydrationLevel(level) for level in (args.level or ["L0"]))
-            result = ContextCompiler(registry).hydrate(
+            bundle = ContextCompiler(registry).hydrate(
                 args.recipe_id,
                 levels=levels,
                 token_budget=args.token_budget,
             )
-            print(result.model_dump_json(indent=2))
+            print(bundle.model_dump_json(indent=2))
             return 0
         if args.command == "plan":
             plan = ApplicationPlanner(registry).plan(
@@ -155,6 +166,15 @@ def _run(argv: list[str] | None, *, prog: str) -> int:
             report = ApplicationTransaction().execute(plan, dry_run=args.dry_run)
             print(report.model_dump_json(indent=2))
             return 0 if report.status.value in {"DRY_RUN", "VERIFIED", "NO_CHANGE"} else 3
+        if args.command == "repo" and args.repo_command == "inspect":
+            profile = RepositoryProfiler(args.path).profile()
+            json_str = profile.model_dump_json(indent=2)
+            if args.output:
+                out_path = Path(args.output)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                out_path.write_text(json_str + "\n", encoding="utf-8")
+            print(json_str)
+            return 0
         if args.command == "doctor":
             import sqlite3
 

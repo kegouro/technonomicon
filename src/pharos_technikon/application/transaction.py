@@ -26,6 +26,14 @@ class ApplicationTransaction:
         if actual_hash != plan.target_file_sha256_before:
             raise StalePlanError("target changed after planning; refusing to apply stale plan")
 
+        if plan.profile_sha256 is not None:
+            from ..repository.profiler import RepositoryProfiler
+
+            current_profile = RepositoryProfiler(workspace).profile()
+            if current_profile.profile_sha256 != plan.profile_sha256:
+                msg = "repository profile hash changed; refusing to apply stale plan"
+                raise StalePlanError(msg)
+
         if plan.operation == "insert_module_members":
             edit = self.editor.insert_module_members(
                 original,
