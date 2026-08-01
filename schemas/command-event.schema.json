@@ -1,0 +1,310 @@
+{
+  "$defs": {
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "media_type": {
+          "default": "text/plain",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "encoding": {
+          "default": "utf-8",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "relative_storage_path": {
+          "title": "Relative Storage Path",
+          "type": "string"
+        },
+        "redacted": {
+          "default": true,
+          "title": "Redacted",
+          "type": "boolean"
+        },
+        "truncated": {
+          "default": false,
+          "title": "Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sha256",
+        "size_bytes",
+        "relative_storage_path"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    },
+    "DiagnosticSlice": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "start_line": {
+          "minimum": 1,
+          "title": "Start Line",
+          "type": "integer"
+        },
+        "end_line": {
+          "minimum": 1,
+          "title": "End Line",
+          "type": "integer"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "content_sha256": {
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "start_line",
+        "end_line",
+        "kind",
+        "content",
+        "content_sha256"
+      ],
+      "title": "DiagnosticSlice",
+      "type": "object"
+    },
+    "HardwareCostSample": {
+      "additionalProperties": false,
+      "properties": {
+        "hardware_profile_id": {
+          "title": "Hardware Profile Id",
+          "type": "string"
+        },
+        "wall_time_ms": {
+          "minimum": 0.0,
+          "title": "Wall Time Ms",
+          "type": "number"
+        },
+        "peak_rss_kib": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peak Rss Kib"
+        },
+        "stdout_bytes": {
+          "minimum": 0,
+          "title": "Stdout Bytes",
+          "type": "integer"
+        },
+        "stderr_bytes": {
+          "minimum": 0,
+          "title": "Stderr Bytes",
+          "type": "integer"
+        },
+        "generated_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Generated Tokens",
+          "type": "integer"
+        },
+        "model_calls": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Model Calls",
+          "type": "integer"
+        },
+        "verifier_calls": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Verifier Calls",
+          "type": "integer"
+        },
+        "gpu_shared_memory_kib": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gpu Shared Memory Kib"
+        },
+        "measurement_limitations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Measurement Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "hardware_profile_id",
+        "wall_time_ms",
+        "stdout_bytes",
+        "stderr_bytes"
+      ],
+      "title": "HardwareCostSample",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "event_id": {
+      "title": "Event Id",
+      "type": "string"
+    },
+    "timestamp_utc": {
+      "title": "Timestamp Utc",
+      "type": "string"
+    },
+    "command_argv": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Command Argv",
+      "type": "array"
+    },
+    "tool_family": {
+      "title": "Tool Family",
+      "type": "string"
+    },
+    "workspace": {
+      "title": "Workspace",
+      "type": "string"
+    },
+    "cwd_relative": {
+      "title": "Cwd Relative",
+      "type": "string"
+    },
+    "repository_profile_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repository Profile Sha256"
+    },
+    "environment_fingerprint": {
+      "title": "Environment Fingerprint",
+      "type": "string"
+    },
+    "exit_code": {
+      "title": "Exit Code",
+      "type": "integer"
+    },
+    "signal": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Signal"
+    },
+    "duration_ms": {
+      "minimum": 0.0,
+      "title": "Duration Ms",
+      "type": "number"
+    },
+    "stdout_artifact": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "stderr_artifact": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ArtifactRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "diagnostic_slices": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/DiagnosticSlice"
+      },
+      "title": "Diagnostic Slices",
+      "type": "array"
+    },
+    "hardware_cost": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HardwareCostSample"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "invoked_by": {
+      "default": "technikon.runner",
+      "title": "Invoked By",
+      "type": "string"
+    },
+    "provenance": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "required": [
+    "event_id",
+    "timestamp_utc",
+    "command_argv",
+    "tool_family",
+    "workspace",
+    "cwd_relative",
+    "environment_fingerprint",
+    "exit_code",
+    "duration_ms"
+  ],
+  "title": "CommandEvent",
+  "type": "object"
+}

@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "BudgetTier": {
+      "enum": [
+        "B0",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "title": "BudgetTier",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "intent": {
+      "title": "Intent",
+      "type": "string"
+    },
+    "workspace": {
+      "default": ".",
+      "title": "Workspace",
+      "type": "string"
+    },
+    "target": {
+      "additionalProperties": true,
+      "title": "Target",
+      "type": "object"
+    },
+    "constraints": {
+      "additionalProperties": true,
+      "title": "Constraints",
+      "type": "object"
+    },
+    "required_evidence": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Evidence",
+      "type": "array"
+    },
+    "parameter_alternatives": {
+      "additionalProperties": {
+        "items": {},
+        "type": "array"
+      },
+      "title": "Parameter Alternatives",
+      "type": "object"
+    },
+    "unresolved_decisions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Unresolved Decisions",
+      "type": "array"
+    },
+    "budget": {
+      "$ref": "#/$defs/BudgetTier",
+      "default": "B1"
+    },
+    "provenance": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "required": [
+    "task_id",
+    "intent"
+  ],
+  "title": "PraxisIR",
+  "type": "object"
+}

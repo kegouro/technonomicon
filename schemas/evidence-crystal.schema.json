@@ -1,0 +1,100 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "crystal_id": {
+      "title": "Crystal Id",
+      "type": "string"
+    },
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "repository_profile_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repository Profile Sha256"
+    },
+    "goal": {
+      "title": "Goal",
+      "type": "string"
+    },
+    "selected_recipe_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Selected Recipe Ids",
+      "type": "array"
+    },
+    "selected_memory_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Selected Memory Ids",
+      "type": "array"
+    },
+    "accepted_facts": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Accepted Facts",
+      "type": "array"
+    },
+    "rejected_actions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Rejected Actions",
+      "type": "array"
+    },
+    "failure_chain": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Failure Chain",
+      "type": "array"
+    },
+    "unresolved_decisions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Unresolved Decisions",
+      "type": "array"
+    },
+    "next_budget": {
+      "default": "B1",
+      "title": "Next Budget",
+      "type": "string"
+    },
+    "estimated_context_tokens": {
+      "minimum": 0,
+      "title": "Estimated Context Tokens",
+      "type": "integer"
+    },
+    "crystal_sha256": {
+      "title": "Crystal Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "crystal_id",
+    "task_id",
+    "goal",
+    "estimated_context_tokens",
+    "crystal_sha256"
+  ],
+  "title": "EvidenceCrystal",
+  "type": "object"
+}
