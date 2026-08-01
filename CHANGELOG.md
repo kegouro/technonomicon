@@ -2,6 +2,14 @@
 
 All notable changes will be documented here.
 
+## [0.1.0a6] — 2026-08-01 — Technonomicon Rebrand
+
+### Changed
+- Public project identity rebranded from **Pharos Technikon** to **Technonomicon**.
+- Updated tagline to `Executable knowledge for machines that cannot afford to forget.`.
+- Added new primary CLI executable `technonomicon` while retaining backward-compatible `technikon` and `ppm` commands.
+- Synchronized release identity across package metadata, CITATION.cff, README, and CLI diagnostics.
+
 ## [0.1.0a5] — 2026-08-01 — Semantic Routing / Closed Loop
 
 ### Added

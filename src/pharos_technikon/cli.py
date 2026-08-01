@@ -73,7 +73,9 @@ def _sets(items: list[str]) -> dict[str, Any]:
 def build_parser(*, prog: str = "technikon") -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=prog,
-        description="Pharos Technikon — executable knowledge for bounded intelligence",
+        description=(
+            "Technonomicon — executable knowledge for machines that cannot afford to forget."
+        ),
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--db", help="registry SQLite path")

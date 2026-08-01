@@ -1,16 +1,17 @@
-# Pharos Technikon identity
+# Technonomicon identity
 
 ## Canonical identity
 
 ```text
-Public name:       Pharos Technikon
-Repository:        pharos-technikon
+Public name:       Technonomicon
+Repository:        technonomicon
 Distribution:      pharos-technikon
 Python package:    pharos_technikon
-CLI:               technikon
+Primary CLI:       technonomicon
+Legacy CLIs:       technikon, ppm
 State directory:   .technikon/
 Release line:      First Light
-Tagline:           Executable knowledge for bounded intelligence.
+Tagline:           Executable knowledge for machines that cannot afford to forget.
 Principle line:    The model may change. The procedure remains.
 ```
 

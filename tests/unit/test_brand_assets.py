@@ -18,7 +18,7 @@ def test_svg_assets_are_parseable_and_accessible() -> None:
 
 def test_palette_contains_canonical_pharos_tokens() -> None:
     palette = json.loads((BRAND / "palette.json").read_text())
-    assert palette["brand"] == "Pharos Technikon"
+    assert palette["brand"] == "Technonomicon"
     assert palette["colors"]["pharos_amber"] == "#F5A72C"
     assert palette["colors"]["signal_orange"] == "#FF7A3C"
     assert "cyan" in palette["rules"]["forbidden_primary_hues"]

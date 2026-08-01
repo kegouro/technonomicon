@@ -18,7 +18,7 @@ EXPECTED_CONTRACT_HASH = "8d015db9bf6e6c375b6ac4d761c8e78b47aa423ab8a2a45be016fc
 
 
 def test_canonical_identity_and_version() -> None:
-    assert technikon.__version__ == "0.1.0a5"
+    assert technikon.__version__ == "0.1.0a6"
     assert legacy.__version__ == technikon.__version__
     assert legacy.ApplicationPlan is technikon.ApplicationPlan
     assert LegacyPlanner is ApplicationPlanner
