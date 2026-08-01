@@ -2,6 +2,17 @@
 
 All notable changes will be documented here.
 
+## [0.1.0a3] — 2026-08-01 — Repository Awareness
+
+### Added
+
+- Modular Repository Awareness subsystem (`pharos_technikon.repository`): `RepositoryProfile` v1, `RepositoryProfiler`, `SymbolIndex`, `GeneratedFileDetector`, static configuration parser, static dependency extractor, and import convention detector.
+- Integration of `RepositoryProfile` into `RecipeResolver` (hard compatibility filters for language, Python version, dependencies, repository ID, required imports).
+- Integration of `RepositoryProfile` into `ApplicationPlanner` and `ApplicationTransaction` via `profile_sha256` binding, generated file blocking, and exact symbol collision blocking.
+- `technikon repo inspect PATH [--output FILE]` subcommand and legacy `ppm repo inspect` support.
+- ADR 0007 (`docs/adr/0007-repository-profile-v1.md`), `docs/REPOSITORY_PROFILE.md`, `docs/M1_IMPORT_PROVENANCE.md`, and `reports/M1_TECHNIKON_FUSION_VALIDATION.md`.
+- `repository-profile.schema.json` schema export.
+
 ## [0.1.0a2] — 2026-08-01 — First Light / Technikon Identity Cut
 
 ### Added

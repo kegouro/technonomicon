@@ -211,6 +211,18 @@
         }
       ],
       "title": "Target File Sha256 Before"
+    },
+    "profile_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Profile Sha256"
     }
   },
   "required": [

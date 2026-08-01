@@ -27,14 +27,16 @@ Delivered:
 - brand system and repository assets;
 - migration ADR and compatibility tests.
 
-## M1 — Repository awareness
+## M1 — Repository awareness (`0.1.0a3` — Delivered)
 
-- robust `RepositoryProfile`;
-- symbol index and duplicate-helper detection;
-- pyproject-driven formatter/linter/test discovery;
+- robust `RepositoryProfile` v1 (`pharos_technikon.repository`);
+- symbol index and duplicate-helper detection (`SymbolIndex`);
+- pyproject-driven formatter/linter/test runner/typechecker discovery;
 - import-style adaptation;
-- generated-file detection;
-- profile-bound planning and compatibility.
+- generated-file detection (`GeneratedFileDetector`);
+- profile-bound planning (`profile_sha256`);
+- hard compatibility profile integration in `RecipeResolver`;
+- CLI command `technikon repo inspect` and legacy `ppm repo inspect`.
 
 ## M2 — Verification depth
 

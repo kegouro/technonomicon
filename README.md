@@ -6,12 +6,12 @@
 
 ### Executable knowledge for bounded intelligence.
 
-[![Version](https://img.shields.io/badge/version-0.1.0a2-F5A72C)](#status)
+[![Version](https://img.shields.io/badge/version-0.1.0a3-F5A72C)](#status)
 [![Stage](https://img.shields.io/badge/stage-pre--alpha-626A72)](#status)
 [![Core](https://img.shields.io/badge/core-deterministic--first-E7E1D5)](#design-law)
 [![Network](https://img.shields.io/badge/network-off%20by%20default-252B31)](docs/SECURITY.md)
 
-**Release:** `0.1.0a2 — First Light / Technikon Identity Cut`  
+**Release:** `0.1.0a3 — Repository Awareness`
 **Project:** Pharos Project · first AI/LLM systems division  
 **Execution model:** local-first · deterministic-first · evidence-bearing
 

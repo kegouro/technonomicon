@@ -1,0 +1,316 @@
+{
+  "$defs": {
+    "DependencySpec": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "constraint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Constraint"
+        },
+        "kind": {
+          "default": "runtime",
+          "enum": [
+            "runtime",
+            "dev",
+            "test",
+            "optional",
+            "unknown"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        },
+        "source_file": {
+          "title": "Source File",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "source_file"
+      ],
+      "title": "DependencySpec",
+      "type": "object"
+    },
+    "ImportConventions": {
+      "additionalProperties": false,
+      "properties": {
+        "future_annotations": {
+          "default": false,
+          "title": "Future Annotations",
+          "type": "boolean"
+        },
+        "observed_aliases": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Observed Aliases",
+          "type": "object"
+        },
+        "prefer_relative": {
+          "default": false,
+          "title": "Prefer Relative",
+          "type": "boolean"
+        },
+        "import_group_order": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Import Group Order",
+          "type": "array"
+        }
+      },
+      "title": "ImportConventions",
+      "type": "object"
+    },
+    "SymbolLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "qualified_name": {
+          "title": "Qualified Name",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "function",
+            "async_function",
+            "class",
+            "variable"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "relative_path": {
+          "title": "Relative Path",
+          "type": "string"
+        },
+        "line": {
+          "title": "Line",
+          "type": "integer"
+        },
+        "is_public": {
+          "title": "Is Public",
+          "type": "boolean"
+        },
+        "signature_summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signature Summary"
+        }
+      },
+      "required": [
+        "qualified_name",
+        "name",
+        "kind",
+        "relative_path",
+        "line",
+        "is_public"
+      ],
+      "title": "SymbolLocation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "repository_id": {
+      "title": "Repository Id",
+      "type": "string"
+    },
+    "root": {
+      "title": "Root",
+      "type": "string"
+    },
+    "profile_version": {
+      "default": "1.0.0",
+      "title": "Profile Version",
+      "type": "string"
+    },
+    "profile_sha256": {
+      "default": "",
+      "title": "Profile Sha256",
+      "type": "string"
+    },
+    "python_constraint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Python Constraint"
+    },
+    "source_roots": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Roots",
+      "type": "array"
+    },
+    "test_roots": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Test Roots",
+      "type": "array"
+    },
+    "package_roots": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Package Roots",
+      "type": "array"
+    },
+    "configuration_files": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Configuration Files",
+      "type": "array"
+    },
+    "dependency_files": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Dependency Files",
+      "type": "array"
+    },
+    "dependencies": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/DependencySpec"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "optional_dependency_groups": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Optional Dependency Groups",
+      "type": "object"
+    },
+    "formatter": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Formatter"
+    },
+    "linters": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Linters",
+      "type": "array"
+    },
+    "typecheckers": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Typecheckers",
+      "type": "array"
+    },
+    "test_runners": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Test Runners",
+      "type": "array"
+    },
+    "top_level_symbols": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SymbolLocation"
+      },
+      "title": "Top Level Symbols",
+      "type": "array"
+    },
+    "generated_file_patterns": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Generated File Patterns",
+      "type": "array"
+    },
+    "import_conventions": {
+      "$ref": "#/$defs/ImportConventions"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "unsupported_configuration": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Unsupported Configuration",
+      "type": "array"
+    }
+  },
+  "required": [
+    "repository_id",
+    "root"
+  ],
+  "title": "RepositoryProfile",
+  "type": "object"
+}

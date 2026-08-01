@@ -69,6 +69,7 @@ An `ApplicationPlan` binds to:
 - workspace root;
 - target path;
 - target-file hash before modification;
+- repository profile hash (`profile_sha256`);
 - resolved parameters;
 - expected symbols and imports.
 
